@@ -1,0 +1,17 @@
+# Jangan pernah sertakan rahasia lokal, node_modules, atau junction Windows ke container Modal
+.env
+.env.*
+.git/
+node_modules/
+.remotion/
+out/
+dist/
+presets-gallery/
+public/storyboard
+public/storyboard/
+public/audio-library
+public/audio-library/
+public/data/storyboard_manifest.json
+__pycache__/
+*.py[cod]
+*.log

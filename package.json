@@ -1,0 +1,66 @@
+{
+  "name": "intisari-remotion-studio",
+  "version": "1.0.0",
+  "description": "Studio produksi video dokumenter & short 9:16 deterministik berbasis React + Remotion dengan 37 preset sinematik, Preset SDK + ZIP Auto-Installer, dan dukungan Modal Cloud Render.",
+  "license": "MIT",
+  "author": "intisariapps-com",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/intisariapps-com/intisari-remotion-studio.git"
+  },
+  "homepage": "https://github.com/intisariapps-com/intisari-remotion-studio#readme",
+  "bugs": {
+    "url": "https://github.com/intisariapps-com/intisari-remotion-studio/issues"
+  },
+  "keywords": [
+    "remotion",
+    "video-automation",
+    "motion-graphics",
+    "react",
+    "documentary",
+    "storyboard",
+    "ai-video",
+    "modal"
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "demo": "node --experimental-strip-types scripts/run_demo.mjs",
+    "studio": "python scripts/studio_launcher.py",
+    "start": "remotion preview src/index.ts",
+    "build": "npm test && npx tsc --noEmit",
+    "render": "npm test && node scripts/render.mjs",
+    "render:story": "npm test && node scripts/render_story.mjs",
+    "prepare:storyboard": "node --experimental-strip-types scripts/prepare_storyboard.mjs",
+    "render:storyboard": "npm test && node --experimental-strip-types scripts/render_storyboard.mjs",
+    "render:storyboard:animated": "npm test && node --experimental-strip-types scripts/render_storyboard.mjs --animated",
+    "render:storyboard:presets": "npm test && node --experimental-strip-types scripts/render_storyboard.mjs --animated --only=presets",
+    "render:storyboard:smoke": "npm test && node --experimental-strip-types scripts/render_storyboard.mjs --smoke",
+    "render:modal": "npm test && node --experimental-strip-types scripts/render_modal_cli.mjs",
+    "render:modal:single": "npm test && node --experimental-strip-types scripts/render_modal_cli.mjs --mode single",
+    "render:modal:smoke": "npm test && node --experimental-strip-types scripts/render_modal_cli.mjs --smoke",
+    "render:presets-gallery": "npm test && node --experimental-strip-types scripts/render_presets_gallery.mjs",
+    "install:preset": "node --experimental-strip-types scripts/install_preset_bundle.mjs"
+  },
+  "dependencies": {
+    "@remotion/animation-utils": "4.0.541",
+    "@remotion/bundler": "4.0.541",
+    "@remotion/fonts": "4.0.541",
+    "@remotion/google-fonts": "^4.0.541",
+    "@remotion/paths": "4.0.541",
+    "@remotion/renderer": "4.0.541",
+    "@remotion/transitions": "4.0.541",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.541"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.541",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "typescript": "^5.7.3"
+  }
+}

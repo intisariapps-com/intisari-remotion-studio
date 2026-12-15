@@ -1,0 +1,68 @@
+{
+  "styleProfile": {
+    "visualSignature": "editorial-clean",
+    "pacingProfile": "balanced-explainer"
+  },
+  "heroHook": {
+    "style": "cinematic-3tier",
+    "eyebrow": "OPEN-SOURCE VIDEO PIPELINE",
+    "headline": "INTISARI REMOTION STUDIO",
+    "subPrefix": "DENGAN ",
+    "subHighlight": "37 PRESET SINEMATIK",
+    "subSuffix": " SIAP PAKAI",
+    "accentColor": "#38bdf8",
+    "durationInFrames": 84
+  },
+  "cornerHud": {
+    "style": "day-progress",
+    "position": "top-right",
+    "accentColor": "#38bdf8",
+    "hideOnCover": true,
+    "hideOnPresetScenes": false,
+    "items": [
+      { "startSceneId": "ADEGAN_01", "label": "BAGIAN 01", "rightLabel": "PIPELINE", "progress": 0.35 },
+      { "startSceneId": "ADEGAN_02", "label": "BAGIAN 02", "rightLabel": "WHISPER SYNC", "progress": 0.7 },
+      { "startSceneId": "ADEGAN_03", "label": "BAGIAN 03", "rightLabel": "CLOUD & LOKAL", "progress": 1.0 }
+    ]
+  },
+  "subtitlePolicy": {
+    "mode": "emphasis-only",
+    "layout": "lower-left-pill",
+    "emphasisScenes": [
+      {
+        "sceneId": "ADEGAN_03",
+        "text": "Hemat RAM Lokal • Paralel di Modal Cloud",
+        "icon": "rocket",
+        "accentColor": "#22c55e"
+      }
+    ]
+  },
+  "scenePresets": [
+    {
+      "sceneId": "ADEGAN_01",
+      "presetId": "corner-glass-checklist",
+      "props": {
+        "title": "FITUR UTAMA STUDIO",
+        "accentColor": "#38bdf8",
+        "corner": "top-left",
+        "items": [
+          { "icon": "check", "text": "Hybrid Storyboard (Image + Video)", "triggerKeyword": "storyboard" },
+          { "icon": "check", "text": "37 Preset Animasi Sinematik", "triggerKeyword": "37" }
+        ]
+      }
+    },
+    {
+      "sceneId": "ADEGAN_02",
+      "presetId": "split-metric-bars",
+      "props": {
+        "eyebrow": "WORKFLOW DETERMINISTIK",
+        "title": "SINKRONISASI PRESISI",
+        "accentColor": "#f59e0b",
+        "bars": [
+          { "label": "Cue Sync Whisper", "value": 100, "unit": "%", "triggerKeyword": "Whisper" },
+          { "label": "Zero-Hardcode JSON", "value": 100, "unit": "%", "triggerKeyword": "hardcode" }
+        ]
+      }
+    }
+  ]
+}

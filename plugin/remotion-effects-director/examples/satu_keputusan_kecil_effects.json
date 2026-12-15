@@ -1,0 +1,285 @@
+{
+  "heroHook": {
+    "style": "cinematic-3tier",
+    "eyebrow": "SATU KEPUTUSAN KECIL YANG BIKIN",
+    "headline": "TERJEBAK UTANG BERTAHUN-TAHUN",
+    "subPrefix": "BERAWAL DARI KALIMAT: ",
+    "subHighlight": "CUMA SEGINI, KOK?",
+    "subSuffix": "",
+    "accentColor": "#f59e0b",
+    "durationInFrames": 145
+  },
+  "dossierCards": [
+    {
+      "sceneId": "ADEGAN_11",
+      "endSceneId": "ADEGAN_16",
+      "theme": "dark-amber",
+      "topBadge": "ESKALASI · PENGELUARAN KECIL",
+      "title": "JEBAKAN 'CUMA SEGINI'",
+      "bullets": [
+        { "icon": "☕", "text": "Pesan kopi susu Rp 35.000 (biasanya kopi saset)", "triggerKeyword": "kopi susu" },
+        { "icon": "💭", "text": "Pikir cepat: tidak akan membuatmu miskin", "triggerKeyword": "kopi saset" },
+        { "icon": "🚕", "text": "Hujan sore pilih taksi daring (+Rp 40.000)", "triggerKeyword": "taksi daring" }
+      ],
+      "bottomPill": "TERLALU KECIL UNTUK DIPIKIRKAN",
+      "bottomPillTriggerKeyword": "40 ribu"
+    },
+    {
+      "sceneId": "ADEGAN_35",
+      "theme": "crimson-alert",
+      "topBadge": "AKUMULASI · TAGIHAN DATANG BERSAMAAN",
+      "title": "EMPAT POS MENAGIH SERENTAK",
+      "bullets": [
+        { "icon": "📱", "text": "Cicilan ponsel 0% (Rp 500.000 / bulan)", "triggerKeyword": "tagihan ponsel" },
+        { "icon": "☕", "text": "Kopi harian & ongkos taksi daring rutin", "triggerKeyword": "kopi harian" },
+        { "icon": "💳", "text": "Cicilan fitur bayar nanti bulan lalu", "triggerKeyword": "bayar nanti" }
+      ],
+      "bottomPill": "SEMUA DATANG DI BULAN YANG SAMA",
+      "bottomPillTriggerKeyword": "bersamaan"
+    }
+  ],
+  "quoteCards": [
+    {
+      "sceneId": "ADEGAN_05",
+      "theme": "dark-amber",
+      "topBadge": "AKAR MASALAH",
+      "quoteText": "Cuma segini, kok.",
+      "attribution": "Satu kalimat paling masuk akal yang diam-diam menjebakmu",
+      "particles": "dust"
+    },
+    {
+      "sceneId": "ADEGAN_53",
+      "endSceneId": "ADEGAN_55",
+      "theme": "crimson-alert",
+      "topBadge": "REFLEKSI KLIMAKS",
+      "quoteText": "Kenaikan gaya hidup tidak pernah merampokmu secara paksa — ia hanya mengirim tagihannya bertahun-tahun kemudian.",
+      "attribution": "Pelajaran dari jebakan keputusan kecil",
+      "particles": "embers"
+    }
+  ],
+  "scenePresets": [
+    {
+      "sceneId": "ADEGAN_19",
+      "endSceneId": "ADEGAN_21",
+      "presetId": "split-comparison",
+      "props": {
+        "left": {
+          "tag": "HARGA TUNAI ASLI",
+          "metric": "Rp 12 JUTA",
+          "headline": "Uang tunaimu tidak cukup untuk membeli ponsel baru",
+          "accentColor": "#f43f5e"
+        },
+        "right": {
+          "tag": "CICILAN 0% · 24 BLN",
+          "metric": "Rp 500 RB/BLN",
+          "headline": "Terlihat ramah dibanding kenaikan gaji Rp 1 juta",
+          "accentColor": "#38bdf8"
+        },
+        "centerBadge": "VS"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_25",
+      "presetId": "domino-cascade",
+      "props": {
+        "eyebrow": "EFEK BERANTAI",
+        "title": "JEBAKAN TIDAK PERNAH BEKERJA SENDIRIAN",
+        "steps": [
+          { "label": "HARI 1", "metric": "Rp 35 RB", "detail": "Kopi susu harian terasa kecil" },
+          { "label": "BULAN 1", "metric": "Rp 500 RB", "detail": "Cicilan 0% ponsel baru 24 bulan" },
+          { "label": "BULAN 3", "metric": "+AKSESORI", "detail": "Pelindung layar & earbuds serasi" },
+          { "label": "BULAN 8", "metric": "BAYAR NANTI", "detail": "Tagihan datang bersamaan" }
+        ],
+        "bottomCallout": "SATU KEPUTUSAN KECIL MEMICU RANTAI PENGELUARAN BARU",
+        "accentColor": "#f59e0b"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_36",
+      "presetId": "big-stat-counter",
+      "props": {
+        "eyebrow": "3 HARI SEBELUM GAJIAN",
+        "fromValue": 1000000,
+        "toValue": 40000,
+        "unit": " IDR",
+        "maxValue": 1000000,
+        "caption": "SALDO REKENING MENYENTUH Rp 40.000 UNTUK PERTAMA KALINYA",
+        "accentColor": "#f43f5e"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_39",
+      "presetId": "chapter-title-card",
+      "props": {
+        "chapterNumber": "03",
+        "eyebrow": "BABAK III · 1 TAHUN BERLALU",
+        "title": "GAJI JADI POS TRANSIT",
+        "subtitle": "Gaji yang dulu terasa longgar kini habis hanya untuk membayar masa lalu",
+        "accentColor": "#f59e0b"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_40",
+      "presetId": "clock-flip-card",
+      "props": {
+        "eyebrow": "HARI GAJIAN · POS TRANSIT",
+        "fromTime": "09:00",
+        "toTime": "10:00",
+        "caption": "GAJI MASUK JAM 9, JAM 10 BERPINDAH KE 5 APLIKASI",
+        "accentColor": "#f43f5e"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_48",
+      "presetId": "clock-analog-sweep",
+      "props": {
+        "label": "02:00 PAGI",
+        "subtitle": "LAMPU KAMAR MATI SATU · LAYAR PONSEL MENYALA",
+        "hoursElapsed": 2,
+        "accentColor": "#f43f5e"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_57",
+      "endSceneId": "ADEGAN_58",
+      "presetId": "split-comparison",
+      "props": {
+        "left": {
+          "tag": "KEBUTUHAN NYATA",
+          "metric": "FONDASI AMAN",
+          "headline": "Menjaga ruang napas finansial saat penghasilan naik",
+          "accentColor": "#22c55e"
+        },
+        "right": {
+          "tag": "KEINGINAN HARI INI",
+          "metric": "ILUSI MAMPU",
+          "headline": "Menggadaikan gaji bulan depan demi rasa layak sesaat",
+          "accentColor": "#f43f5e"
+        },
+        "centerBadge": "VS"
+      }
+    }
+  ],
+  "overlayStyleOverrides": [
+    {
+      "sceneId": "ADEGAN_01",
+      "variant": "lower-third-editorial",
+      "eyebrow": "TITIK AWAL",
+      "subtitle": "GAJI TETAP · TIDAK MERASA BOROS",
+      "accentColor": "#22c55e",
+      "durationSec": 2.6
+    },
+    {
+      "sceneId": "ADEGAN_02",
+      "variant": "center-time-stamp",
+      "eyebrow": "LOMPATAN WAKTU",
+      "subtitle": "SEPARUH PENGHASILAN HABIS BAYAR MASA LALU",
+      "accentColor": "#f43f5e",
+      "durationSec": 2.8
+    },
+    {
+      "sceneId": "ADEGAN_06",
+      "variant": "center-editorial-title",
+      "eyebrow": "BABAK I · AWAL SIMULASI",
+      "subtitle": "SETELAH NAIK JABATAN",
+      "accentColor": "#f59e0b",
+      "durationSec": 2.8
+    },
+    {
+      "sceneId": "ADEGAN_26",
+      "variant": "center-time-stamp",
+      "eyebrow": "EFEK DOMINO BELANJA",
+      "subtitle": "PELINDUNG LAYAR & TWS NIRKABEL",
+      "accentColor": "#f59e0b",
+      "durationSec": 2.6
+    },
+    {
+      "sceneId": "ADEGAN_27",
+      "variant": "lower-third-editorial",
+      "eyebrow": "ESKALASI GAYA HIDUP",
+      "subtitle": "AJAKAN MAKAN MALAM RESTORAN MAHAL",
+      "accentColor": "#f59e0b",
+      "durationSec": 2.8
+    },
+    {
+      "sceneId": "ADEGAN_32",
+      "variant": "center-kinetic-split",
+      "eyebrow": "BABAK II · JEBAKAN BARU",
+      "subtitle": "KEBUTUHAN MENDESAK SAAT TANGGAL TUA",
+      "accentColor": "#f59e0b",
+      "durationSec": 3.0
+    },
+    {
+      "sceneId": "ADEGAN_43",
+      "variant": "center-alert-impact",
+      "eyebrow": "KRISIS PERTAMA DATANG",
+      "subtitle": "MOTOR MOGOK · TANPA DANA DARURAT",
+      "accentColor": "#f43f5e",
+      "durationSec": 2.8
+    },
+    {
+      "sceneId": "ADEGAN_56",
+      "variant": "center-editorial-title",
+      "eyebrow": "POSISIKAN DIRIMU KEMBALI",
+      "subtitle": "SEBELUM KEPUTUSAN KECIL PERTAMA",
+      "accentColor": "#fbbf24",
+      "durationSec": 2.8
+    },
+    {
+      "sceneId": "ADEGAN_60",
+      "variant": "lower-third-editorial",
+      "eyebrow": "EPISODE BERIKUTNYA",
+      "subtitle": "TULIS KEPUTUSAN PALING MAHAL YANG PERNAH KAMU SESALI",
+      "accentColor": "#f59e0b",
+      "durationSec": 4.5
+    }
+  ],
+  "cornerHud": {
+    "enabled": true,
+    "style": "day-progress",
+    "accentColor": "#f59e0b",
+    "hideOnCover": true,
+    "hideOnSceneIds": ["ADEGAN_01", "ADEGAN_27", "ADEGAN_39"],
+    "milestones": [
+      { "fromSceneId": "ADEGAN_01", "label": "GAJIAN AWAL", "rightLabel": "HOOK", "subLabel": "SALDO AMAN", "progress": 0.05, "icon": "💰" },
+      { "fromSceneId": "ADEGAN_06", "label": "HARI GAJIAN #1", "rightLabel": "SETUP", "subLabel": "NAIK +Rp1 JT/BLN", "progress": 0.14, "icon": "📈" },
+      { "fromSceneId": "ADEGAN_26", "label": "BULAN KE-3", "rightLabel": "ESKALASI", "subLabel": "AKSESORI PONSEL", "progress": 0.38, "icon": "🎧" },
+      { "fromSceneId": "ADEGAN_27", "label": "BULAN KE-5", "rightLabel": "ESKALASI", "subLabel": "MAKAN RESTORAN", "progress": 0.46, "icon": "🍽️" },
+      { "fromSceneId": "ADEGAN_32", "label": "BULAN KE-8", "rightLabel": "ESKALASI", "subLabel": "MULAI BAYAR NANTI", "progress": 0.56, "icon": "💳" },
+      { "fromSceneId": "ADEGAN_39", "label": "1 TAHUN", "rightLabel": "KLIMAKS", "subLabel": "GAJI POS TRANSIT", "progress": 0.68, "icon": "⏳" },
+      { "fromSceneId": "ADEGAN_43", "label": "BULAN KE-18", "rightLabel": "KRISIS", "subLabel": "MOTOR MOGOK", "progress": 0.78, "icon": "🛵" },
+      { "fromSceneId": "ADEGAN_56", "label": "KEMBALI HARI #1", "rightLabel": "DILEMA", "subLabel": "UJIAN KEPUTUSAN", "progress": 0.94, "icon": "🔄" }
+    ]
+  },
+  "subtitlePolicy": {
+    "mode": "emphasis-only",
+    "layout": "lower-left-pill",
+    "autoDetect": true,
+    "accentColor": "#f59e0b",
+    "emphasisCallouts": [
+      { "sceneId": "ADEGAN_07", "icon": "📈", "text": "+Rp 1.000.000 / bulan — di atas kertas hidup lebih lega" },
+      { "sceneId": "ADEGAN_23", "icon": "🧠", "text": "Trik psikologis: Rp 500 ribu vs kenaikan gaji Rp 1 juta" },
+      { "sceneId": "ADEGAN_33", "icon": "💳", "text": "Bayar nanti Rp 200.000 — terasa ringan bulan ini" },
+      { "sceneId": "ADEGAN_44", "icon": "🛵", "text": "Biaya perbaikan motor: Rp 800.000 tanpa dana darurat" },
+      { "sceneId": "ADEGAN_45", "icon": "⚠️", "text": "Terpaksa ambil pinjaman daring dengan bunga harian" },
+      { "sceneId": "ADEGAN_49", "icon": "🔴", "text": "Pengingat jatuh tempo berwarna merah pukul 2 pagi" },
+      { "sceneId": "ADEGAN_52", "icon": "💸", "text": "Gaji bulan depan habis sebelum sempat kamu sentuh" }
+    ],
+    "emphasisSceneIds": ["ADEGAN_02", "ADEGAN_37", "ADEGAN_46"],
+    "highlightPhrases": ["tiga tahun kemudian", "bunga majemuk", "arus kas", "empat puluh ribu"]
+  },
+  "audioDesign": {
+    "bgmId": "darkness-terminus-void-155133711",
+    "bgmActiveVolume": 0.11,
+    "bgmPauseVolume": 0.24,
+    "presetAutoSfx": true,
+    "sfxCues": [
+      { "sceneId": "ADEGAN_20", "sfxId": "click-button-firm", "volume": 0.34 },
+      { "sceneId": "ADEGAN_36", "sfxId": "notification-failure-low", "volume": 0.36 },
+      { "sceneId": "ADEGAN_39", "sfxId": "generated-day-transition-airy-sweep", "volume": 0.32 },
+      { "sceneId": "ADEGAN_40", "sfxId": "data-decrease-medium", "volume": 0.34 },
+      { "sceneId": "ADEGAN_48", "sfxId": "notification-alert-clear", "volume": 0.34 },
+      { "sceneId": "ADEGAN_49", "sfxId": "notification-error-soft", "volume": 0.34 }
+    ]
+  }
+}

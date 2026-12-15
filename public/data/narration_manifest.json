@@ -1,0 +1,1033 @@
+{
+  "title": "Paradoks Keadilan Indonesia",
+  "ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "totalDuration": 25.64,
+  "totalFrames": 769,
+  "voiceoverFile": "audio/voiceover.mp3",
+  "bgmFile": "audio/bgm_ambient.wav",
+  "scenes": [
+    {
+      "sceneId": "scene_1",
+      "title": "Kemegahan Geografis",
+      "subtitle": "Sabang sampai Merauke",
+      "themeColor": "#0ea5e9",
+      "bgType": "map_gold",
+      "start": 0.1,
+      "end": 7.055,
+      "startFrame": 3,
+      "endFrame": 211,
+      "durationInFrames": 208,
+      "words": [
+        {
+          "word": "Indonesia",
+          "raw": "Indonesia",
+          "start": 0.1,
+          "end": 0.874,
+          "startFrame": 3,
+          "endFrame": 26
+        },
+        {
+          "word": "itu",
+          "raw": "itu",
+          "start": 0.874,
+          "end": 1.132,
+          "startFrame": 26,
+          "endFrame": 33
+        },
+        {
+          "word": "luas",
+          "raw": "luas",
+          "start": 1.132,
+          "end": 1.476,
+          "startFrame": 33,
+          "endFrame": 44
+        },
+        {
+          "word": "dari",
+          "raw": "dari",
+          "start": 1.476,
+          "end": 1.82,
+          "startFrame": 44,
+          "endFrame": 54
+        },
+        {
+          "word": "Sabang",
+          "raw": "Sabang",
+          "start": 1.82,
+          "end": 2.336,
+          "startFrame": 54,
+          "endFrame": 70
+        },
+        {
+          "word": "sampai",
+          "raw": "sampai",
+          "start": 2.336,
+          "end": 2.852,
+          "startFrame": 70,
+          "endFrame": 85
+        },
+        {
+          "word": "Merauke",
+          "raw": "Merauke.",
+          "start": 2.852,
+          "end": 3.54,
+          "startFrame": 85,
+          "endFrame": 106
+        },
+        {
+          "word": "Tapi",
+          "raw": "Tapi",
+          "start": 3.487,
+          "end": 3.761,
+          "startFrame": 104,
+          "endFrame": 112
+        },
+        {
+          "word": "dengan",
+          "raw": "dengan",
+          "start": 3.761,
+          "end": 4.173,
+          "startFrame": 112,
+          "endFrame": 125
+        },
+        {
+          "word": "luasnya",
+          "raw": "luasnya",
+          "start": 4.173,
+          "end": 4.653,
+          "startFrame": 125,
+          "endFrame": 139
+        },
+        {
+          "word": "negara",
+          "raw": "negara",
+          "start": 4.653,
+          "end": 5.065,
+          "startFrame": 139,
+          "endFrame": 151
+        },
+        {
+          "word": "Indonesia",
+          "raw": "Indonesia,",
+          "start": 5.065,
+          "end": 5.751,
+          "startFrame": 151,
+          "endFrame": 172
+        },
+        {
+          "word": "ternyata",
+          "raw": "ternyata",
+          "start": 5.751,
+          "end": 6.3,
+          "startFrame": 172,
+          "endFrame": 189
+        },
+        {
+          "word": "tidak",
+          "raw": "tidak",
+          "start": 6.3,
+          "end": 6.643,
+          "startFrame": 189,
+          "endFrame": 199
+        },
+        {
+          "word": "begitu",
+          "raw": "begitu",
+          "start": 6.643,
+          "end": 7.055,
+          "startFrame": 199,
+          "endFrame": 211
+        }
+      ]
+    },
+    {
+      "sceneId": "scene_2",
+      "title": "Paradoks Hukum",
+      "subtitle": "Tetesan Air Hujan",
+      "themeColor": "#6366f1",
+      "bgType": "rain_justice",
+      "start": 7.055,
+      "end": 12.596,
+      "startFrame": 211,
+      "endFrame": 377,
+      "durationInFrames": 166,
+      "words": [
+        {
+          "word": "luas",
+          "raw": "luas",
+          "start": 7.055,
+          "end": 7.329,
+          "startFrame": 211,
+          "endFrame": 219
+        },
+        {
+          "word": "hukum",
+          "raw": "hukum",
+          "start": 7.329,
+          "end": 7.672,
+          "startFrame": 219,
+          "endFrame": 230
+        },
+        {
+          "word": "yang",
+          "raw": "yang",
+          "start": 7.672,
+          "end": 7.946,
+          "startFrame": 230,
+          "endFrame": 238
+        },
+        {
+          "word": "ada",
+          "raw": "ada",
+          "start": 7.946,
+          "end": 8.152,
+          "startFrame": 238,
+          "endFrame": 244
+        },
+        {
+          "word": "di",
+          "raw": "di",
+          "start": 8.152,
+          "end": 8.289,
+          "startFrame": 244,
+          "endFrame": 248
+        },
+        {
+          "word": "negaranya",
+          "raw": "negaranya.",
+          "start": 8.289,
+          "end": 8.975,
+          "startFrame": 248,
+          "endFrame": 269
+        },
+        {
+          "word": "Hukumnya",
+          "raw": "Hukumnya",
+          "start": 8.975,
+          "end": 9.543,
+          "startFrame": 269,
+          "endFrame": 286
+        },
+        {
+          "word": "hanya",
+          "raw": "hanya",
+          "start": 9.543,
+          "end": 9.898,
+          "startFrame": 286,
+          "endFrame": 296
+        },
+        {
+          "word": "bergerak",
+          "raw": "bergerak",
+          "start": 9.898,
+          "end": 10.466,
+          "startFrame": 296,
+          "endFrame": 313
+        },
+        {
+          "word": "dari",
+          "raw": "dari",
+          "start": 10.466,
+          "end": 10.75,
+          "startFrame": 313,
+          "endFrame": 322
+        },
+        {
+          "word": "atas",
+          "raw": "atas",
+          "start": 10.75,
+          "end": 11.034,
+          "startFrame": 322,
+          "endFrame": 331
+        },
+        {
+          "word": "ke",
+          "raw": "ke",
+          "start": 11.034,
+          "end": 11.176,
+          "startFrame": 331,
+          "endFrame": 335
+        },
+        {
+          "word": "bawah",
+          "raw": "bawah,",
+          "start": 11.176,
+          "end": 11.602,
+          "startFrame": 335,
+          "endFrame": 348
+        },
+        {
+          "word": "seperti",
+          "raw": "seperti",
+          "start": 11.602,
+          "end": 12.099,
+          "startFrame": 348,
+          "endFrame": 362
+        },
+        {
+          "word": "tetesan",
+          "raw": "tetesan",
+          "start": 12.099,
+          "end": 12.596,
+          "startFrame": 362,
+          "endFrame": 377
+        }
+      ]
+    },
+    {
+      "sceneId": "scene_3",
+      "title": "Ketimpangan Keadilan",
+      "subtitle": "Keadilan yang Tidak Ditegakkan",
+      "themeColor": "#f43f5e",
+      "bgType": "dark_city",
+      "start": 12.596,
+      "end": 17.879,
+      "startFrame": 377,
+      "endFrame": 536,
+      "durationInFrames": 159,
+      "words": [
+        {
+          "word": "air",
+          "raw": "air",
+          "start": 12.596,
+          "end": 12.809,
+          "startFrame": 377,
+          "endFrame": 384
+        },
+        {
+          "word": "hujan",
+          "raw": "hujan",
+          "start": 12.809,
+          "end": 13.164,
+          "startFrame": 384,
+          "endFrame": 394
+        },
+        {
+          "word": "yang",
+          "raw": "yang",
+          "start": 13.164,
+          "end": 13.448,
+          "startFrame": 394,
+          "endFrame": 403
+        },
+        {
+          "word": "membasahi",
+          "raw": "membasahi",
+          "start": 13.448,
+          "end": 14.087,
+          "startFrame": 403,
+          "endFrame": 422
+        },
+        {
+          "word": "bumi",
+          "raw": "bumi.",
+          "start": 14.087,
+          "end": 14.442,
+          "startFrame": 422,
+          "endFrame": 433
+        },
+        {
+          "word": "Tapi",
+          "raw": "Tapi",
+          "start": 14.438,
+          "end": 14.698,
+          "startFrame": 433,
+          "endFrame": 440
+        },
+        {
+          "word": "di",
+          "raw": "di",
+          "start": 14.698,
+          "end": 14.828,
+          "startFrame": 440,
+          "endFrame": 444
+        },
+        {
+          "word": "balik",
+          "raw": "balik",
+          "start": 14.828,
+          "end": 15.153,
+          "startFrame": 444,
+          "endFrame": 454
+        },
+        {
+          "word": "hukumnya",
+          "raw": "hukumnya",
+          "start": 15.153,
+          "end": 15.672,
+          "startFrame": 454,
+          "endFrame": 470
+        },
+        {
+          "word": "yang",
+          "raw": "yang",
+          "start": 15.672,
+          "end": 15.932,
+          "startFrame": 470,
+          "endFrame": 477
+        },
+        {
+          "word": "tidak",
+          "raw": "tidak",
+          "start": 15.932,
+          "end": 16.257,
+          "startFrame": 477,
+          "endFrame": 487
+        },
+        {
+          "word": "adil",
+          "raw": "adil,",
+          "start": 16.257,
+          "end": 16.582,
+          "startFrame": 487,
+          "endFrame": 497
+        },
+        {
+          "word": "banyak",
+          "raw": "banyak",
+          "start": 16.582,
+          "end": 16.971,
+          "startFrame": 497,
+          "endFrame": 509
+        },
+        {
+          "word": "sekali",
+          "raw": "sekali",
+          "start": 16.971,
+          "end": 17.36,
+          "startFrame": 509,
+          "endFrame": 520
+        },
+        {
+          "word": "keadilan",
+          "raw": "keadilan",
+          "start": 17.36,
+          "end": 17.879,
+          "startFrame": 520,
+          "endFrame": 536
+        }
+      ]
+    },
+    {
+      "sceneId": "scene_4",
+      "title": "Tantangan Masa Depan",
+      "subtitle": "Apakah Pemuda Bisa Merubahnya?",
+      "themeColor": "#eab308",
+      "bgType": "youth_light",
+      "start": 17.879,
+      "end": 25.64,
+      "startFrame": 536,
+      "endFrame": 769,
+      "durationInFrames": 233,
+      "words": [
+        {
+          "word": "yang",
+          "raw": "yang",
+          "start": 17.879,
+          "end": 18.139,
+          "startFrame": 536,
+          "endFrame": 544
+        },
+        {
+          "word": "tidak",
+          "raw": "tidak",
+          "start": 18.139,
+          "end": 18.464,
+          "startFrame": 544,
+          "endFrame": 553
+        },
+        {
+          "word": "ditegakkan",
+          "raw": "ditegakkan,",
+          "start": 18.464,
+          "end": 19.178,
+          "startFrame": 553,
+          "endFrame": 575
+        },
+        {
+          "word": "entah",
+          "raw": "entah",
+          "start": 19.178,
+          "end": 19.503,
+          "startFrame": 575,
+          "endFrame": 585
+        },
+        {
+          "word": "sampai",
+          "raw": "sampai",
+          "start": 19.503,
+          "end": 19.892,
+          "startFrame": 585,
+          "endFrame": 596
+        },
+        {
+          "word": "kapan",
+          "raw": "kapan",
+          "start": 19.892,
+          "end": 20.217,
+          "startFrame": 596,
+          "endFrame": 606
+        },
+        {
+          "word": "hal",
+          "raw": "hal",
+          "start": 20.217,
+          "end": 20.412,
+          "startFrame": 606,
+          "endFrame": 612
+        },
+        {
+          "word": "ini",
+          "raw": "ini",
+          "start": 20.412,
+          "end": 20.607,
+          "startFrame": 612,
+          "endFrame": 618
+        },
+        {
+          "word": "akan",
+          "raw": "akan",
+          "start": 20.607,
+          "end": 20.867,
+          "startFrame": 618,
+          "endFrame": 626
+        },
+        {
+          "word": "terus",
+          "raw": "terus",
+          "start": 20.867,
+          "end": 21.192,
+          "startFrame": 626,
+          "endFrame": 635
+        },
+        {
+          "word": "berlanjut",
+          "raw": "berlanjut.",
+          "start": 21.192,
+          "end": 21.841,
+          "startFrame": 635,
+          "endFrame": 655
+        },
+        {
+          "word": "Apakah",
+          "raw": "Apakah",
+          "start": 21.837,
+          "end": 22.415,
+          "startFrame": 655,
+          "endFrame": 672
+        },
+        {
+          "word": "pemuda",
+          "raw": "pemuda",
+          "start": 22.415,
+          "end": 22.993,
+          "startFrame": 672,
+          "endFrame": 689
+        },
+        {
+          "word": "bisa",
+          "raw": "bisa",
+          "start": 22.993,
+          "end": 23.378,
+          "startFrame": 689,
+          "endFrame": 701
+        },
+        {
+          "word": "merubahnya",
+          "raw": "merubahnya?",
+          "start": 23.378,
+          "end": 24.437,
+          "startFrame": 701,
+          "endFrame": 733
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Indonesia",
+      "raw": "Indonesia",
+      "start": 0.1,
+      "end": 0.874,
+      "startFrame": 3,
+      "endFrame": 26
+    },
+    {
+      "word": "itu",
+      "raw": "itu",
+      "start": 0.874,
+      "end": 1.132,
+      "startFrame": 26,
+      "endFrame": 33
+    },
+    {
+      "word": "luas",
+      "raw": "luas",
+      "start": 1.132,
+      "end": 1.476,
+      "startFrame": 33,
+      "endFrame": 44
+    },
+    {
+      "word": "dari",
+      "raw": "dari",
+      "start": 1.476,
+      "end": 1.82,
+      "startFrame": 44,
+      "endFrame": 54
+    },
+    {
+      "word": "Sabang",
+      "raw": "Sabang",
+      "start": 1.82,
+      "end": 2.336,
+      "startFrame": 54,
+      "endFrame": 70
+    },
+    {
+      "word": "sampai",
+      "raw": "sampai",
+      "start": 2.336,
+      "end": 2.852,
+      "startFrame": 70,
+      "endFrame": 85
+    },
+    {
+      "word": "Merauke",
+      "raw": "Merauke.",
+      "start": 2.852,
+      "end": 3.54,
+      "startFrame": 85,
+      "endFrame": 106
+    },
+    {
+      "word": "Tapi",
+      "raw": "Tapi",
+      "start": 3.487,
+      "end": 3.761,
+      "startFrame": 104,
+      "endFrame": 112
+    },
+    {
+      "word": "dengan",
+      "raw": "dengan",
+      "start": 3.761,
+      "end": 4.173,
+      "startFrame": 112,
+      "endFrame": 125
+    },
+    {
+      "word": "luasnya",
+      "raw": "luasnya",
+      "start": 4.173,
+      "end": 4.653,
+      "startFrame": 125,
+      "endFrame": 139
+    },
+    {
+      "word": "negara",
+      "raw": "negara",
+      "start": 4.653,
+      "end": 5.065,
+      "startFrame": 139,
+      "endFrame": 151
+    },
+    {
+      "word": "Indonesia",
+      "raw": "Indonesia,",
+      "start": 5.065,
+      "end": 5.751,
+      "startFrame": 151,
+      "endFrame": 172
+    },
+    {
+      "word": "ternyata",
+      "raw": "ternyata",
+      "start": 5.751,
+      "end": 6.3,
+      "startFrame": 172,
+      "endFrame": 189
+    },
+    {
+      "word": "tidak",
+      "raw": "tidak",
+      "start": 6.3,
+      "end": 6.643,
+      "startFrame": 189,
+      "endFrame": 199
+    },
+    {
+      "word": "begitu",
+      "raw": "begitu",
+      "start": 6.643,
+      "end": 7.055,
+      "startFrame": 199,
+      "endFrame": 211
+    },
+    {
+      "word": "luas",
+      "raw": "luas",
+      "start": 7.055,
+      "end": 7.329,
+      "startFrame": 211,
+      "endFrame": 219
+    },
+    {
+      "word": "hukum",
+      "raw": "hukum",
+      "start": 7.329,
+      "end": 7.672,
+      "startFrame": 219,
+      "endFrame": 230
+    },
+    {
+      "word": "yang",
+      "raw": "yang",
+      "start": 7.672,
+      "end": 7.946,
+      "startFrame": 230,
+      "endFrame": 238
+    },
+    {
+      "word": "ada",
+      "raw": "ada",
+      "start": 7.946,
+      "end": 8.152,
+      "startFrame": 238,
+      "endFrame": 244
+    },
+    {
+      "word": "di",
+      "raw": "di",
+      "start": 8.152,
+      "end": 8.289,
+      "startFrame": 244,
+      "endFrame": 248
+    },
+    {
+      "word": "negaranya",
+      "raw": "negaranya.",
+      "start": 8.289,
+      "end": 8.975,
+      "startFrame": 248,
+      "endFrame": 269
+    },
+    {
+      "word": "Hukumnya",
+      "raw": "Hukumnya",
+      "start": 8.975,
+      "end": 9.543,
+      "startFrame": 269,
+      "endFrame": 286
+    },
+    {
+      "word": "hanya",
+      "raw": "hanya",
+      "start": 9.543,
+      "end": 9.898,
+      "startFrame": 286,
+      "endFrame": 296
+    },
+    {
+      "word": "bergerak",
+      "raw": "bergerak",
+      "start": 9.898,
+      "end": 10.466,
+      "startFrame": 296,
+      "endFrame": 313
+    },
+    {
+      "word": "dari",
+      "raw": "dari",
+      "start": 10.466,
+      "end": 10.75,
+      "startFrame": 313,
+      "endFrame": 322
+    },
+    {
+      "word": "atas",
+      "raw": "atas",
+      "start": 10.75,
+      "end": 11.034,
+      "startFrame": 322,
+      "endFrame": 331
+    },
+    {
+      "word": "ke",
+      "raw": "ke",
+      "start": 11.034,
+      "end": 11.176,
+      "startFrame": 331,
+      "endFrame": 335
+    },
+    {
+      "word": "bawah",
+      "raw": "bawah,",
+      "start": 11.176,
+      "end": 11.602,
+      "startFrame": 335,
+      "endFrame": 348
+    },
+    {
+      "word": "seperti",
+      "raw": "seperti",
+      "start": 11.602,
+      "end": 12.099,
+      "startFrame": 348,
+      "endFrame": 362
+    },
+    {
+      "word": "tetesan",
+      "raw": "tetesan",
+      "start": 12.099,
+      "end": 12.596,
+      "startFrame": 362,
+      "endFrame": 377
+    },
+    {
+      "word": "air",
+      "raw": "air",
+      "start": 12.596,
+      "end": 12.809,
+      "startFrame": 377,
+      "endFrame": 384
+    },
+    {
+      "word": "hujan",
+      "raw": "hujan",
+      "start": 12.809,
+      "end": 13.164,
+      "startFrame": 384,
+      "endFrame": 394
+    },
+    {
+      "word": "yang",
+      "raw": "yang",
+      "start": 13.164,
+      "end": 13.448,
+      "startFrame": 394,
+      "endFrame": 403
+    },
+    {
+      "word": "membasahi",
+      "raw": "membasahi",
+      "start": 13.448,
+      "end": 14.087,
+      "startFrame": 403,
+      "endFrame": 422
+    },
+    {
+      "word": "bumi",
+      "raw": "bumi.",
+      "start": 14.087,
+      "end": 14.442,
+      "startFrame": 422,
+      "endFrame": 433
+    },
+    {
+      "word": "Tapi",
+      "raw": "Tapi",
+      "start": 14.438,
+      "end": 14.698,
+      "startFrame": 433,
+      "endFrame": 440
+    },
+    {
+      "word": "di",
+      "raw": "di",
+      "start": 14.698,
+      "end": 14.828,
+      "startFrame": 440,
+      "endFrame": 444
+    },
+    {
+      "word": "balik",
+      "raw": "balik",
+      "start": 14.828,
+      "end": 15.153,
+      "startFrame": 444,
+      "endFrame": 454
+    },
+    {
+      "word": "hukumnya",
+      "raw": "hukumnya",
+      "start": 15.153,
+      "end": 15.672,
+      "startFrame": 454,
+      "endFrame": 470
+    },
+    {
+      "word": "yang",
+      "raw": "yang",
+      "start": 15.672,
+      "end": 15.932,
+      "startFrame": 470,
+      "endFrame": 477
+    },
+    {
+      "word": "tidak",
+      "raw": "tidak",
+      "start": 15.932,
+      "end": 16.257,
+      "startFrame": 477,
+      "endFrame": 487
+    },
+    {
+      "word": "adil",
+      "raw": "adil,",
+      "start": 16.257,
+      "end": 16.582,
+      "startFrame": 487,
+      "endFrame": 497
+    },
+    {
+      "word": "banyak",
+      "raw": "banyak",
+      "start": 16.582,
+      "end": 16.971,
+      "startFrame": 497,
+      "endFrame": 509
+    },
+    {
+      "word": "sekali",
+      "raw": "sekali",
+      "start": 16.971,
+      "end": 17.36,
+      "startFrame": 509,
+      "endFrame": 520
+    },
+    {
+      "word": "keadilan",
+      "raw": "keadilan",
+      "start": 17.36,
+      "end": 17.879,
+      "startFrame": 520,
+      "endFrame": 536
+    },
+    {
+      "word": "yang",
+      "raw": "yang",
+      "start": 17.879,
+      "end": 18.139,
+      "startFrame": 536,
+      "endFrame": 544
+    },
+    {
+      "word": "tidak",
+      "raw": "tidak",
+      "start": 18.139,
+      "end": 18.464,
+      "startFrame": 544,
+      "endFrame": 553
+    },
+    {
+      "word": "ditegakkan",
+      "raw": "ditegakkan,",
+      "start": 18.464,
+      "end": 19.178,
+      "startFrame": 553,
+      "endFrame": 575
+    },
+    {
+      "word": "entah",
+      "raw": "entah",
+      "start": 19.178,
+      "end": 19.503,
+      "startFrame": 575,
+      "endFrame": 585
+    },
+    {
+      "word": "sampai",
+      "raw": "sampai",
+      "start": 19.503,
+      "end": 19.892,
+      "startFrame": 585,
+      "endFrame": 596
+    },
+    {
+      "word": "kapan",
+      "raw": "kapan",
+      "start": 19.892,
+      "end": 20.217,
+      "startFrame": 596,
+      "endFrame": 606
+    },
+    {
+      "word": "hal",
+      "raw": "hal",
+      "start": 20.217,
+      "end": 20.412,
+      "startFrame": 606,
+      "endFrame": 612
+    },
+    {
+      "word": "ini",
+      "raw": "ini",
+      "start": 20.412,
+      "end": 20.607,
+      "startFrame": 612,
+      "endFrame": 618
+    },
+    {
+      "word": "akan",
+      "raw": "akan",
+      "start": 20.607,
+      "end": 20.867,
+      "startFrame": 618,
+      "endFrame": 626
+    },
+    {
+      "word": "terus",
+      "raw": "terus",
+      "start": 20.867,
+      "end": 21.192,
+      "startFrame": 626,
+      "endFrame": 635
+    },
+    {
+      "word": "berlanjut",
+      "raw": "berlanjut.",
+      "start": 21.192,
+      "end": 21.841,
+      "startFrame": 635,
+      "endFrame": 655
+    },
+    {
+      "word": "Apakah",
+      "raw": "Apakah",
+      "start": 21.837,
+      "end": 22.415,
+      "startFrame": 655,
+      "endFrame": 672
+    },
+    {
+      "word": "pemuda",
+      "raw": "pemuda",
+      "start": 22.415,
+      "end": 22.993,
+      "startFrame": 672,
+      "endFrame": 689
+    },
+    {
+      "word": "bisa",
+      "raw": "bisa",
+      "start": 22.993,
+      "end": 23.378,
+      "startFrame": 689,
+      "endFrame": 701
+    },
+    {
+      "word": "merubahnya",
+      "raw": "merubahnya?",
+      "start": 23.378,
+      "end": 24.437,
+      "startFrame": 701,
+      "endFrame": 733
+    }
+  ]
+}

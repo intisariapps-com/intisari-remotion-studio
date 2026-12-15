@@ -1,0 +1,234 @@
+{
+  "heroHook": {
+    "style": "cinematic-3tier",
+    "eyebrow": "BAGAIMANA JIKA INDONESIA",
+    "headline": "MATI LISTRIK TOTAL",
+    "subPrefix": "SELAMA ",
+    "subHighlight": "30 HARI",
+    "subSuffix": "?",
+    "accentColor": "#f59e0b",
+    "durationInFrames": 120
+  },
+  "dossierCards": [
+    {
+      "sceneId": "ADEGAN_006",
+      "endSceneId": "ADEGAN_010",
+      "theme": "dark-amber",
+      "topBadge": "PROFIL · HARI KE-0",
+      "title": "KONDISI AWAL RAKA",
+      "bullets": [
+        { "icon": "🏠", "text": "Penjaga konter pulsa · kamar kos 3x3 m", "triggerKeyword": "penjaga konter" },
+        { "icon": "⚡", "text": "Token listrik baru diisi Rp50.000", "triggerKeyword": "token listrik" },
+        { "icon": "💳", "text": "Saldo rekening tinggal Rp420.000", "triggerKeyword": "saldo rekening" }
+      ],
+      "bottomPill": "STOK: 2 BOTOL AIR & 1 TEMPE",
+      "bottomPillTriggerKeyword": "botol air"
+    },
+    {
+      "sceneId": "ADEGAN_035",
+      "endSceneId": "ADEGAN_036",
+      "theme": "storm-cyan",
+      "topBadge": "DARURAT AIR · HARI KE-1",
+      "title": "STOK AIR BERSIH",
+      "bullets": [
+        { "icon": "🛢️", "text": "1 jeriken plastik biru 20 liter penuh", "triggerKeyword": "jeriken biru" },
+        { "icon": "🪣", "text": "2 ember besar + seluruh botol kosong", "triggerKeyword": "ember besar" },
+        { "icon": "💧", "text": "Total 50 liter sebelum tandon kering", "triggerKeyword": "lima puluh liter" }
+      ],
+      "bottomPill": "3 HARI TANPA AIR = KRITIS",
+      "bottomPillTriggerKeyword": "mengering"
+    },
+    {
+      "sceneId": "ADEGAN_051",
+      "endSceneId": "ADEGAN_052",
+      "theme": "dark-amber",
+      "topBadge": "LOGISTIK · HARI KE-10",
+      "title": "STOK BERTAHAN HIDUP",
+      "bullets": [
+        { "icon": "🍚", "text": "Beras 5 kg & 1 papan telur", "triggerKeyword": "beras" },
+        { "icon": "🕯️", "text": "Garam & 2 pak lilin darurat", "triggerKeyword": "garam" },
+        { "icon": "🔥", "text": "Rendam beras 1 jam untuk hemat gas", "triggerKeyword": "merendam beras" }
+      ],
+      "bottomPill": "HEMAT GAS: API MENYALA SINGKAT",
+      "bottomPillTriggerKeyword": "singkat"
+    }
+  ],
+  "scenePresets": [
+    {
+      "sceneId": "ADEGAN_012",
+      "endSceneId": "ADEGAN_013",
+      "presetId": "split-feed",
+      "props": {
+        "cardMode": "social-feed",
+        "contextIcon": "📱",
+        "contextText": "Konter Pulsa · Pagi Hari",
+        "sectionTitle": "BERANDA",
+        "topBadge": "SEBELUM PADAM",
+        "accentColor": "#f59e0b",
+        "cards": [
+          { "avatarLetter": "K", "avatarColor": "#ec4899", "author": "Info Konser", "timeAgo": "baru saja", "headline": "Harga tiket konser melonjak gila-gilaan 🎫", "triggerKeyword": "tiket konser" },
+          { "avatarLetter": "M", "avatarColor": "#22c55e", "author": "Meme Kucing", "timeAgo": "2m lalu", "headline": "Kucing pakai kacamata hitam viral 🕶️🐱", "triggerKeyword": "video kucing" },
+          { "avatarLetter": "W", "avatarColor": "#6366f1", "author": "Warga Lokal", "timeAgo": "4m lalu", "headline": "Debat tarif parkir liar minimarket 🛵", "triggerKeyword": "tarif parkir" }
+        ],
+        "dismissedCard": {
+          "avatarLetter": "!",
+          "avatarColor": "#ef4444",
+          "author": "Otoritas Energi",
+          "timeAgo": "5m lalu",
+          "headline": "⚡ Badai geomagnetik ekstrem menghantam atmosfer bumi...",
+          "triggerKeyword": "berita kecil"
+        }
+      }
+    },
+    {
+      "sceneId": "ADEGAN_014",
+      "presetId": "newspaper-highlight",
+      "props": {
+        "publication": "LAPORAN METEOROLOGI & ENERGI",
+        "dateLabel": "HARI KE-1 · PERINGATAN DINI",
+        "headline": "BADAI GEOMAGNETIK EKSTREM HANTAM ATMOSFER",
+        "leadBefore": "Sebuah badai geomagnetik ekstrem menghantam atmosfer bumi dan ",
+        "highlightedClause": "memicu lonjakan beban pada gardu induk utama di Jawa dan Sumatra",
+        "leadAfter": " secara serentak tanpa peringatan panjang.",
+        "highlightColor": "#facc15"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_021",
+      "presetId": "clock-flip-card",
+      "props": {
+        "eyebrow": "4 JAM BERLALU · HARI KE-1",
+        "fromTime": "14:15",
+        "toTime": "18:15",
+        "caption": "KOTA BERUBAH MENJADI LAUTAN GELAP",
+        "accentColor": "#f59e0b"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_024",
+      "endSceneId": "ADEGAN_025",
+      "presetId": "breaking-news-chyron",
+      "props": {
+        "channelBadge": "RADIO DARURAT",
+        "frequencyLabel": "FM 98.4 · OTORITAS ENERGI",
+        "headline": "PEMULIHAN JARINGAN LISTRIK BUTUH BERMINGGU-MINGGU",
+        "subHeadline": "Jaringan transmisi tegangan ekstra tinggi lumpuh total — pompa air & menara sinyal terdampak.",
+        "tickerText": "HARI KE-1: POMPA AIR SUMUR BOR BERHENTI • HEMAT AIR BERSIH & BATERAI PONSEL • SIMPAN UANG TUNAI",
+        "accentColor": "#ef4444"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_029",
+      "presetId": "price-surge-card",
+      "props": {
+        "eyebrow": "6 JAM SEJAK LISTRIK PADAM",
+        "itemLabel": "HARGA AIR GALON ISI ULANG",
+        "beforeValue": 6000,
+        "afterValue": 25000,
+        "currencyPrefix": "Rp",
+        "surgeBadge": "+316%",
+        "caption": "Melonjak dari Rp6.000 menjadi Rp25.000 di warung ujung gang — lalu habis dalam 2 jam.",
+        "accentColor": "#f43f5e"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_038",
+      "presetId": "clock-radial-arc",
+      "props": {
+        "headerTag": "HARI KE-3 // SINYAL 0 BATANG",
+        "displayMode": "percent",
+        "fromPercent": 100,
+        "toPercent": 18,
+        "centerSubLabel": "BATERAI PONSEL TERSISA",
+        "footerLabel": "PONSEL KINI HANYA SEBATAS SENTER",
+        "accentColor": "#f43f5e"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_053",
+      "presetId": "chapter-title-card",
+      "props": {
+        "chapterNumber": "03",
+        "eyebrow": "BABAK III · HARI KE-10",
+        "title": "UANG TUNAI MENYUSUT",
+        "subtitle": "Dari Rp420.000 tinggal Rp65.000 · Seluruh ATM Lumpuh",
+        "accentColor": "#f59e0b"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_065",
+      "endSceneId": "ADEGAN_068",
+      "presetId": "split-comparison",
+      "props": {
+        "left": {
+          "tag": "BERTAHAN DI KOS",
+          "metric": "STOK 5 HARI",
+          "headline": "Akses sumur manual musala, tapi kamar panas seperti oven",
+          "accentColor": "#38bdf8"
+        },
+        "right": {
+          "tag": "PULANG 180 KM",
+          "metric": "4 L AIR / HARI",
+          "headline": "Jalan raya terik tanpa jaminan keamanan & tempat berteduh",
+          "accentColor": "#f43f5e"
+        },
+        "centerBadge": "VS"
+      }
+    },
+    {
+      "sceneId": "ADEGAN_074",
+      "endSceneId": "ADEGAN_076",
+      "presetId": "timeline-tracker",
+      "props": {
+        "title": "KRONOLOGI 30 HARI TANPA LISTRIK",
+        "accentColor": "#f59e0b",
+        "nodes": [
+          { "label": "HARI 1", "status": "Masih Tertawa", "detail": "Dikira pemadaman bergilir", "triggerKeyword": "hari pertama" },
+          { "label": "HARI 7", "status": "Antrean 200 M", "detail": "Rak kosong & antre air musala", "triggerKeyword": "hari ketujuh" },
+          { "label": "HARI 15", "status": "Barter Logistik", "detail": "Uang kalah oleh beras & baterai", "triggerKeyword": "hari kelima" }
+        ]
+      }
+    }
+  ],
+  "cornerHud": {
+    "enabled": true,
+    "style": "day-progress",
+    "accentColor": "#f59e0b",
+    "hideOnCover": true,
+    "milestones": [
+      { "fromSceneId": "ADEGAN_001", "label": "HARI 1", "rightLabel": "FASE 1", "subLabel": "KOTA SATELIT", "progress": 0.05, "icon": "⚡" },
+      { "fromSceneId": "ADEGAN_037", "label": "HARI 3", "rightLabel": "FASE 2", "subLabel": "SINYAL MATI TOTAL", "progress": 0.14, "icon": "📵" },
+      { "fromSceneId": "ADEGAN_041", "label": "HARI 4", "rightLabel": "FASE 2", "subLabel": "KOS RAKA", "progress": 0.20, "icon": "🔥" },
+      { "fromSceneId": "ADEGAN_053", "label": "HARI 10", "rightLabel": "FASE 3", "subLabel": "SISA TUNAI Rp65RB", "progress": 0.36, "icon": "🕯️" },
+      { "fromSceneId": "ADEGAN_064", "label": "HARI 15", "rightLabel": "FASE 4", "subLabel": "DILEMA BESAR", "progress": 0.52, "icon": "⚠️" },
+      { "fromSceneId": "ADEGAN_088", "label": "HARI 30", "rightLabel": "FINAL", "subLabel": "PEMULIHAN DIMULAI", "progress": 1.0, "icon": "💡" }
+    ]
+  },
+  "subtitlePolicy": {
+    "mode": "emphasis-only",
+    "layout": "lower-left-pill",
+    "autoDetect": true,
+    "accentColor": "#f59e0b",
+    "emphasisCallouts": [
+      { "sceneId": "ADEGAN_016", "icon": "⚡", "text": "Pukul 14:15 WIB — Listrik padam serentak" },
+      { "sceneId": "ADEGAN_046", "icon": "⚠️", "text": "Aturan #1: Jangan nyalakan api di dalam kamar" },
+      { "sceneId": "ADEGAN_048", "icon": "☠️", "text": "Asap & karbon monoksida membunuh lebih cepat dari lapar" },
+      { "sceneId": "ADEGAN_070", "icon": "🤝", "text": "Delapan penghuni kos membuka pintu & bersatu" }
+    ],
+    "emphasisSceneIds": ["ADEGAN_032", "ADEGAN_062"],
+    "highlightPhrases": ["tiga puluh hari", "karbon monoksida", "lima puluh liter", "sinyal mati"]
+  },
+  "audioDesign": {
+    "bgmId": "darkness-terminus-void-155133711",
+    "bgmActiveVolume": 0.12,
+    "bgmPauseVolume": 0.26,
+    "presetAutoSfx": true,
+    "sfxCues": [
+      { "sceneId": "ADEGAN_001", "sfxId": "sfxkit_faller_2s_strong", "volume": 0.38 },
+      { "sceneId": "ADEGAN_014", "sfxId": "sfxkit_riser_2s_strong", "volume": 0.32 },
+      { "sceneId": "ADEGAN_016", "sfxId": "sfxkit_faller_1s_strong", "volume": 0.34 },
+      { "sceneId": "ADEGAN_023", "sfxId": "props-drip", "volume": 0.28 },
+      { "sceneId": "ADEGAN_037", "sfxId": "sfxkit_riser_2s_soft", "volume": 0.30 }
+    ]
+  }
+}

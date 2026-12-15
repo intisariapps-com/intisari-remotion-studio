@@ -1,0 +1,48 @@
+name: CI — Intisari Remotion Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Run Node TDD unit tests
+        run: npm test
+
+      - name: Run Python Studio Launcher unit tests
+        run: python -m unittest tests/test_studio_launcher.py
+
+      - name: Run Plugin Remotion Effects Director tests
+        run: python -m unittest discover -s plugin/remotion-effects-director/tools -p "test_*.py"
+
+      - name: Verify 60-second demo episode manifest build
+        run: npm run demo -- --prepare-only

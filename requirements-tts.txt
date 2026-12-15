@@ -1,0 +1,2 @@
+# Dependensi Python opsional untuk jalur cepat /new-story (sintesis TTS 9:16)
+edge-tts>=6.1.12

@@ -1,0 +1,38 @@
+{
+  "title": "Demo Intisari Remotion Studio",
+  "aspect_ratio": "16:9",
+  "scenes": [
+    {
+      "id": "COVER",
+      "narasi": "Intisari Remotion Studio.",
+      "start_sec": 0.0,
+      "end_sec": 3.0,
+      "duration": 3.0,
+      "image_prompt": "Dark modern studio grid backdrop with cyan horizon glow"
+    },
+    {
+      "id": "ADEGAN_01",
+      "narasi": "Satu pipeline deterministik yang menggabungkan storyboard gambar, video, dan 37 preset animasi sinematik.",
+      "start_sec": 3.0,
+      "end_sec": 7.0,
+      "duration": 4.0,
+      "image_prompt": "Editorial documentary stage with subtle cyan blueprint grid"
+    },
+    {
+      "id": "ADEGAN_02",
+      "narasi": "Seluruh elemen infografis tersinkron otomatis ke kata narasi Whisper tanpa hardcode satu baris pun.",
+      "start_sec": 7.0,
+      "end_sec": 11.0,
+      "duration": 4.0,
+      "image_prompt": "Warm amber data visualization workspace"
+    },
+    {
+      "id": "ADEGAN_03",
+      "narasi": "Siap dirender hemat RAM di komputer lokal maupun paralel di Modal Cloud.",
+      "start_sec": 11.0,
+      "end_sec": 15.0,
+      "duration": 4.0,
+      "image_prompt": "Emerald cloud infrastructure horizon"
+    }
+  ]
+}
