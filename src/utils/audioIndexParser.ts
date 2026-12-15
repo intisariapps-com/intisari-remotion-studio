@@ -83,6 +83,54 @@ export const parseAudioAssetsIndex = (
 export const DEFAULT_SFX_GAIN = 2.2;
 export const MAX_SFX_VOLUME = 1.45;
 
+/**
+ * Membangun indeks SFX prosedural bawaan (`public/sfx-builtin/*.wav`) yang bebas hak cipta.
+ * Dipakai otomatis sebagai fallback saat folder `Audio_Library` eksternal tidak tersedia
+ * agar `presetAutoSfx: true` langsung menghasilkan suara animasi di repo publik maupun demo.
+ */
+export const createBuiltinSfxIndex = (
+  assetPrefix = 'sfx-builtin'
+): Map<string, AudioAssetIndexEntry> => {
+  const prefix = assetPrefix.replace(/\/+$/, '');
+  const mk = (
+    id: string,
+    category: string,
+    fileName: string,
+    durationSec: number,
+    syncOffsetSec: number,
+    mood: string
+  ): AudioAssetIndexEntry => ({
+    id,
+    category,
+    durationSec,
+    syncOffsetSec,
+    loopable: false,
+    mood,
+    relPath: fileName,
+    assetPath: `${prefix}/${fileName}`,
+  });
+
+  const entries: AudioAssetIndexEntry[] = [
+    // 6 ID prosedural kanonis
+    mk('builtin_whoosh', 'whoosh', 'sfx_whoosh.wav', 0.48, 0.08, 'clean-transition'),
+    mk('builtin_pop', 'ui-pop', 'sfx_pop.wav', 0.18, 0.02, 'crisp-ui'),
+    mk('builtin_tick', 'clock-tick', 'sfx_tick.wav', 0.14, 0.01, 'precise-time'),
+    mk('builtin_impact', 'impact', 'sfx_impact.wav', 0.9, 0.04, 'cinematic-hit'),
+    mk('builtin_riser', 'riser', 'sfx_riser.wav', 0.72, 0.2, 'tension-swell'),
+    mk('builtin_chime', 'chime', 'sfx_chime.wav', 0.65, 0.02, 'positive-accent'),
+    // Alias slot baku Auto-SFX (`resolveAudioDesign`) agar kompatibel 100%
+    mk('sfxkit_boom_hit_medium', 'impact', 'sfx_impact.wav', 0.9, 0.04, 'cinematic-hit'),
+    mk('sfxkit_boom_hit_soft', 'riser', 'sfx_riser.wav', 0.72, 0.18, 'tension-swell'),
+    mk('foley-card-slide', 'whoosh', 'sfx_whoosh.wav', 0.48, 0.08, 'clean-transition'),
+    mk('click-tap-soft', 'ui-pop', 'sfx_pop.wav', 0.18, 0.02, 'crisp-ui'),
+    mk('sfxkit_whoosh_fast_soft', 'whoosh', 'sfx_whoosh.wav', 0.48, 0.08, 'clean-transition'),
+    mk('clock-tick', 'clock-tick', 'sfx_tick.wav', 0.14, 0.01, 'precise-time'),
+    mk('chime-soft', 'chime', 'sfx_chime.wav', 0.65, 0.02, 'positive-accent'),
+  ];
+
+  return new Map(entries.map((entry) => [entry.id, entry]));
+};
+
 export const applySfxGain = (rawVolume: number, sfxGain = DEFAULT_SFX_GAIN): number => {
   const safeVol = Number.isFinite(rawVolume) && rawVolume > 0 ? rawVolume : 0;
   const safeGain = Number.isFinite(sfxGain) && sfxGain > 0 ? sfxGain : DEFAULT_SFX_GAIN;

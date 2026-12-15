@@ -2,7 +2,8 @@
 
 Studio produksi video dokumenter, explainer, dan short vertikal 9:16 deterministik berbasis **React + [Remotion](https://www.remotion.dev/)**. Dilengkapi **37 Preset Animasi Sinematik**, **Hybrid Storyboard Assembler (Image + Video + Whisper Cue Sync)**, **Preset SDK + ZIP Auto-Installer**, **Render Lokal Hemat RAM (Sequential Chunk)**, serta dukungan **Serverless Modal Cloud Render**.
 
-> 👉 Lihat seluruh pratinjau video & thumbnail 37 preset di **[Katalog Preset (`docs/PRESET_CATALOG.md`)](docs/PRESET_CATALOG.md)** dan folder **[`presets-gallery/`](presets-gallery/)**.
+> 🌐 **Coba Galeri Interaktif 37 Preset langsung di browser (filter 6 kategori + hover play + 1-klik Salin JSON):** **[intisariapps-com.github.io/intisari-remotion-studio](https://intisariapps-com.github.io/intisari-remotion-studio/)**
+> 👉 Atau lihat katalog Markdown di **[`docs/PRESET_CATALOG.md`](docs/PRESET_CATALOG.md)** dan folder **[`presets-gallery/`](presets-gallery/)**.
 
 ---
 
@@ -21,8 +22,10 @@ Studio produksi video dokumenter, explainer, dan short vertikal 9:16 determinist
    - *Multi-Scene Spanning* (`endSceneId` crossfade slideshow), *Corner Status HUD*, *Selective Lower-Left Subtitles*, serta *Non-Blocking Preset Display Mode* (`fullscreen`, `split-left-media`, `floating-card`).
 3. **2 Jalur Produksi Cepat (Dilengkapi AI Workflows di `.agents/workflows/`)**:
    - **Jalur Utama (16:9 / 9:16 Hybrid Storyboard)**: `/new-storyboard` → review di Remotion Studio → `/render-video`.
-   - **Jalur Cepat Short 9:16 (Dari Naskah Mentah + TTS `edge-tts`)**: `/new-story` → `/render-story`.
-4. **Preset SDK (`src/presets/sdk.tsx`) & Terminal ZIP Auto-Installer**:
+   - **Jalur Cepat Zero-Asset (`/new-story` v2)**: ubah 1 naskah teks menjadi episode `StoryboardMovie` 9:16/16:9 terhubung 37 preset (`npm run new:story-v2`) atau video kilat 9:16 TTS (`StoryVideo` → `/render-story`).
+4. **Procedural Built-in SFX & Audio QC Pre-Flight**:
+   - Dilengkapi **6 SFX prosedural bebas hak cipta** di `public/sfx-builtin/` (`whoosh`, `pop`, `tick`, `impact`, `riser`, `chime`) sehingga animasi langsung bersuara tanpa perlu folder `Audio_Library` eksternal, plus **Audio QC Analyzer** (Peak dBFS, RMS, deteksi clipping/terlalu pelan) di Pre-Flight Gate.
+5. **Preset SDK (`src/presets/sdk.tsx`) & Terminal ZIP Auto-Installer**:
    - Pasang preset animasi baru dari bundel `.zip` buatan komunitas atau AI Web dengan 1 perintah (`npm run install:preset`), lengkap dengan **Import Sandbox Guard** & **Atomic Rollback** jika `tsc` atau `npm test` gagal.
 5. **Render Lokal Hemat RAM & Modal Cloud Paralel**:
    - **Lokal (`npm run render:storyboard`)**: *Sequential Chunking* otomatis + *Auto-Resume* berbasis fingerprint manifest + *Concurrency Adaptif*.
@@ -62,7 +65,10 @@ Buka **http://localhost:3000** lalu pilih komposisi:
 
 | Perintah | Fungsi |
 | :--- | :--- |
-| `npm run demo` | Menyiapkan `examples/demo-episode/` lalu membuka Remotion Studio. |
+| `npm run demo` | Menyiapkan `examples/demo-episode/` (lengkap dengan Built-in SFX) lalu membuka Remotion Studio. |
+| `npm run new:story-v2 -- --title "Judul" --ratio 9:16` | Membangun episode *Zero-Asset* terhubung 37 preset dari naskah teks tanpa gambar eksternal. |
+| `npm run build:gallery` | Membangun halaman galeri web interaktif 37 preset ke `docs/gallery/index.html`. |
+| `npm run generate:sfx` | Mensintesis ulang 6 berkas SFX prosedural bebas hak cipta ke `public/sfx-builtin/`. |
 | `npm run studio` | Membuka **Interactive Studio Launcher** di terminal (scan proyek, pre-flight ETA, quick edit BGM/SFX, render Lokal/Modal, install ZIP preset). |
 | `npm run start` | Membuka Remotion Studio (`http://localhost:3000`). |
 | `npm run prepare:storyboard -- --source "<folder>"` | Menghubungkan folder episode storyboard, membangun `storyboard_manifest.json`, dan mencetak `Cue Sync Report`. |

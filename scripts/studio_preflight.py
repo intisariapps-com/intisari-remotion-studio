@@ -14,6 +14,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+try:
+    from audio_qc_analyzer import analyze_wav_audio_qc, format_audio_qc_line
+except ImportError:
+    try:
+        from scripts.audio_qc_analyzer import analyze_wav_audio_qc, format_audio_qc_line
+    except ImportError:
+        analyze_wav_audio_qc = None
+        format_audio_qc_line = None
+
 
 @dataclass
 class HardwareSpecs:
@@ -231,6 +240,21 @@ def inspect_manifest_preflight(manifest_path: Path, effects_path: Optional[Path]
     preset_auto_sfx = bool(raw_audio_cfg.get("presetAutoSfx", False))
     sfx_gain = float(raw_audio_cfg.get("sfxGain") or 2.2)
 
+    audio_qc_line: Optional[str] = None
+    audio_qc_status: Optional[str] = None
+    audio_file_rel = str(manifest.get("audioFile") or "").strip()
+    if audio_file_rel.lower().endswith(".wav") and analyze_wav_audio_qc and format_audio_qc_line:
+        candidate_wav = manifest_path.parent.parent / audio_file_rel
+        if not candidate_wav.is_file() and effects_path:
+            candidate_wav = effects_path.parent / Path(audio_file_rel).name
+        if candidate_wav.is_file():
+            try:
+                qc_res = analyze_wav_audio_qc(candidate_wav)
+                audio_qc_line = format_audio_qc_line(qc_res)
+                audio_qc_status = qc_res.status
+            except Exception:
+                pass
+
     warnings: List[str] = []
     if not bgm:
         warnings.append("BGM masih OFF (tidak ada musik latar)")
@@ -240,6 +264,8 @@ def inspect_manifest_preflight(manifest_path: Path, effects_path: Optional[Path]
         warnings.append(f"Audio Video MUTED ({video_scenes} klip .mp4 bisu)")
     if pending_blueprints > 0:
         warnings.append(f"{pending_blueprints} blueprint proposedNewPresets belum dirakit")
+    if audio_qc_status and audio_qc_status != "OK":
+        warnings.append(f"Audio QC: {audio_qc_status}")
 
     return {
         "title": str(manifest.get("title") or "Storyboard"),
@@ -260,6 +286,8 @@ def inspect_manifest_preflight(manifest_path: Path, effects_path: Optional[Path]
         "subtitle_mode": sub_mode,
         "subtitle_layout": sub_layout,
         "pending_blueprints": pending_blueprints,
+        "audio_qc_line": audio_qc_line,
+        "audio_qc_status": audio_qc_status,
         "warnings": warnings,
     }
 
@@ -356,6 +384,8 @@ def run_preflight_gate(
         print(f"⏱️  Durasi Video : {format_duration_human(info['total_duration_sec'])} ({info['total_frames']:,} frames) | {info['video_scenes']} VIDEO + {info['image_scenes']} IMAGE")
         print(f"🎵 BGM          : {bgm_txt}")
         print(f"🔊 SFX Cues     : {sfx_txt}")
+        if info.get("audio_qc_line"):
+            print(f"🎚️  Audio QC     : {info['audio_qc_line']}")
         print(f"🎞️  Audio Video  : {vid_txt}")
         print(f"💬 Subtitle     : {info['subtitle_mode']} ({info['subtitle_layout']})")
         print(f"💡 Blueprint    : {bp_txt}")

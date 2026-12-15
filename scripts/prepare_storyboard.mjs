@@ -5,7 +5,7 @@ import {
   resolveSceneMedia,
   selectStoryboardJsonFile,
 } from '../src/utils/storyboardResolver.ts';
-import { parseAudioAssetsIndex } from '../src/utils/audioIndexParser.ts';
+import { createBuiltinSfxIndex, parseAudioAssetsIndex } from '../src/utils/audioIndexParser.ts';
 import { buildCueSyncReport } from '../src/utils/multiSceneSpanResolver.ts';
 import {
   formatEditorOverlaysSrt,
@@ -225,6 +225,12 @@ function main() {
         'audio-library'
       );
       console.log(`📑 Audio Index    : ${indexFiles[0]} (${audioIndex.size} verified IDs)`);
+    }
+  } else {
+    const builtinSfxDir = path.resolve('public', 'sfx-builtin');
+    if (fs.existsSync(path.join(builtinSfxDir, 'sfx_whoosh.wav'))) {
+      audioIndex = createBuiltinSfxIndex('sfx-builtin');
+      console.log(`🔊 Built-in SFX   : ${builtinSfxDir} (6 procedural WAVs aktif)`);
     }
   }
 

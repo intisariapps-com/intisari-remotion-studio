@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri 37 Preset Sinematik — Intisari Remotion Studio</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0f1c38 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 44px 24px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 680px; font-size: 15px; }
+    .header-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta-btn {
+      text-decoration: none;
+      color: #04101c;
+      background: var(--accent);
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .cta-ghost {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .controls {
+      max-width: 1280px;
+      margin: 0 auto 24px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .pill:hover, .pill.active {
+      color: #04101c;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
+    .card.hidden { display: none; }
+    .media-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .preview-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-num, .badge-dur, .play-hint {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .badge-num { top: 10px; left: 10px; color: var(--accent); }
+    .badge-dur { top: 10px; right: 10px; color: var(--text); }
+    .play-hint { bottom: 10px; right: 10px; color: var(--muted); transition: opacity 0.15s; }
+    .media-wrap.playing .play-hint { opacity: 0; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cat-tag { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .preset-id { font-size: 12px; background: rgba(148, 163, 184, 0.12); padding: 2px 7px; border-radius: 5px; color: #e2e8f0; }
+    h3 { margin: 2px 0 0; font-size: 16px; }
+    .desc { margin: 0; font-size: 13px; color: var(--muted); }
+    .best-for { margin: 0; font-size: 12px; color: #cbd5e1; }
+    .actions { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; }
+    .btn-copy, .btn-mp4 {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-copy {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .btn-copy:hover { background: var(--accent); color: #04101c; }
+    .btn-mp4 {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-mp4:hover { color: var(--text); border-color: var(--muted); }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0ea5e9;
+      color: #04101c;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <span class="eyebrow">Intisari Remotion Studio · MIT Open Source</span>
+      <h1>Galeri 37 Preset Animasi Sinematik</h1>
+      <p class="subtitle">Arahkan kursor atau klik kartu untuk memutar preview MP4. Klik <strong>Salin JSON</strong> untuk langsung memasang preset ke <code>storyboard_effects.json</code>.</p>
+    </div>
+    <div class="header-cta">
+      <a class="cta-btn" href="https://github.com/intisariapps-com/intisari-remotion-studio" target="_blank" rel="noopener">Buka GitHub Repo</a>
+      <a class="cta-ghost" href="https://github.com/intisariapps-com/intisari-remotion-studio/releases" target="_blank" rel="noopener">Unduh Plugin AI</a>
+    </div>
+  </header>
+
+  <section class="controls">
+    <input id="searchInput" class="search-box" type="search" placeholder="Cari preset (mis. clock, split, quote, chart, radar)..." />
+    <div class="pills" id="categoryPills">
+        <button class="pill active" data-category="all">Semua (37)</button>
+        <button class="pill" data-category="hook">Hooks &amp; Chapter Breakers (4)</button>
+        <button class="pill" data-category="split-screen">Split-Screen Narrative Cards (8)</button>
+        <button class="pill" data-category="editorial">Editorial, Broadcast &amp; Chronology (5)</button>
+        <button class="pill" data-category="data-viz">Data Visualization &amp; Survival HUD (12)</button>
+        <button class="pill" data-category="map-callout">Maps, Routes &amp; Object Callouts (2)</button>
+        <button class="pill" data-category="clock-time">Clocks, Timers &amp; Time-Lapse (6)</button>
+    </div>
+  </section>
+
+  <main id="galleryGrid">
+
+      <article class="card" data-category="hook" data-search="hero-hook-title hero hook title (3-tier) judul pembuka 3 baris tanpa kotak dengan eyebrow lebar, headline condensed besar, dan highlight kata kunci aksen. hook 0–5 detik pertama video youtube storytelling, dokumenter, atau topik &quot;bagaimana jika&quot;. hook">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/hook/hero-hook-title.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/hook/hero-hook-title.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#01</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Hooks &amp; Chapter Breakers</span>
+            <code class="preset-id">hero-hook-title</code>
+          </div>
+          <h3>Hero Hook Title (3-Tier)</h3>
+          <p class="desc">Judul pembuka 3 baris tanpa kotak dengan eyebrow lebar, headline condensed besar, dan highlight kata kunci aksen.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Hook 0–5 detik pertama video YouTube storytelling, dokumenter, atau topik &quot;Bagaimana Jika&quot;.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;heroHook&quot;: {
+    &quot;style&quot;: &quot;cinematic-3tier&quot;,
+    &quot;eyebrow&quot;: &quot;DOKUMENTER INTERAKTIF&quot;,
+    &quot;headline&quot;: &quot;JUDUL UTAMA EPISODE&quot;,
+    &quot;subPrefix&quot;: &quot;SELAMA &quot;,
+    &quot;subHighlight&quot;: &quot;30 HARI&quot;,
+    &quot;subSuffix&quot;: &quot;&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;,
+    &quot;durationInFrames&quot;: 150
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/hook/hero-hook-title.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hook" data-search="chapter-title-card chapter / day breaker title card kartu pembuka babak layar penuh dengan nomor fase raksasa, garis aksen membelah horizontal, judul babak condensed, dan sub-konteks. pemisah babak dramatis setiap 2–3 menit (misal babak ii · hari ke-10) agar ritme video panjang tidak monoton. hook">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/hook/chapter-title-card.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/hook/chapter-title-card.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#02</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Hooks &amp; Chapter Breakers</span>
+            <code class="preset-id">chapter-title-card</code>
+          </div>
+          <h3>Chapter / Day Breaker Title Card</h3>
+          <p class="desc">Kartu pembuka babak layar penuh dengan nomor fase raksasa, garis aksen membelah horizontal, judul babak condensed, dan sub-konteks.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Pemisah babak dramatis setiap 2–3 menit (misal BABAK II · HARI KE-10) agar ritme video panjang tidak monoton.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;chapter-title-card&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Chapter / Day Breaker Title Card&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/hook/chapter-title-card.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hook" data-search="chapter-corner-stamp chapter corner stamp (zero-box) penanda hari atau babak besar tanpa kotak di sudut kiri-atas (atau kiri-bawah) dengan garis aksen tumbuh di atas ilustrasi 100% penuh layar. transisi hari/lokasi cepat tanpa menutupi fokus tengah adegan (misal hari ke-16 · sumur tua). hook">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/hook/chapter-corner-stamp.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/hook/chapter-corner-stamp.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#03</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Hooks &amp; Chapter Breakers</span>
+            <code class="preset-id">chapter-corner-stamp</code>
+          </div>
+          <h3>Chapter Corner Stamp (Zero-Box)</h3>
+          <p class="desc">Penanda hari atau babak besar tanpa kotak di sudut kiri-atas (atau kiri-bawah) dengan garis aksen tumbuh di atas ilustrasi 100% penuh layar.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Transisi hari/lokasi cepat tanpa menutupi fokus tengah adegan (misal HARI KE-16 · SUMUR TUA).</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;chapter-corner-stamp&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Chapter Corner Stamp (Zero-Box)&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/hook/chapter-corner-stamp.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-dossier split-screen dossier card kartu media berbingkai putih miring -1.2deg di kiri dengan tag sudut + 3 poin bullet berikon staggered dan status pill di kanan. pengenalan karakter, ringkasan kondisi lokasi, inventaris stok, atau daftar fakta kunci. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-dossier.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-dossier.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#04</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-dossier</code>
+          </div>
+          <h3>Split-Screen Dossier Card</h3>
+          <p class="desc">Kartu media berbingkai putih miring -1.2deg di kiri dengan tag sudut + 3 poin bullet berikon staggered dan status pill di kanan.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Pengenalan karakter, ringkasan kondisi lokasi, inventaris stok, atau daftar fakta kunci.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-dossier&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split-Screen Dossier Card&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-dossier.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-quote split-screen cinematic quote card kartu media berbingkai putih miring -1.2deg + badge sudut di kiri, dipadukan kutipan bold italic berbaris aksen vertikal di kanan, partikel atmosfer, dan opsional day-counter. kutipan reflektif tokoh, pesan moral mendalam, kalimat kunci dramatis, atau momen titik balik cerita. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-quote.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-quote.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#05</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-quote</code>
+          </div>
+          <h3>Split-Screen Cinematic Quote Card</h3>
+          <p class="desc">Kartu media berbingkai putih miring -1.2deg + badge sudut di kiri, dipadukan kutipan bold italic berbaris aksen vertikal di kanan, partikel atmosfer, dan opsional day-counter.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Kutipan reflektif tokoh, pesan moral mendalam, kalimat kunci dramatis, atau momen titik balik cerita.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-quote&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split-Screen Cinematic Quote Card&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-quote.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-stat-quote split-screen stat + quote card panggung zero-box splittiltedstage: kartu ilustrasi dominan (~57%) berbingkai putih miring ±1.2deg + corner badge di satu sisi, dipadukan eyebrow, angka metrik raksasa, dan kutipan bold italic berbaris aksen di sisi seberangnya. momen pengungkapan angka kunci sekaligus suara/alasan tokoh secara bersih tanpa menutupi ilustrasi adegan. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-stat-quote.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-stat-quote.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#06</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-stat-quote</code>
+          </div>
+          <h3>Split-Screen Stat + Quote Card</h3>
+          <p class="desc">Panggung Zero-Box SplitTiltedStage: kartu ilustrasi dominan (~57%) berbingkai putih miring ±1.2deg + corner badge di satu sisi, dipadukan eyebrow, angka metrik raksasa, dan kutipan bold italic berbaris aksen di sisi seberangnya.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Momen pengungkapan angka kunci sekaligus suara/alasan tokoh secara bersih tanpa menutupi ilustrasi adegan.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-stat-quote&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split-Screen Stat + Quote Card&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-stat-quote.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-feed split-screen social feed / alert log layout cermin: tumpukan kartu feed medsos atau log darurat di kiri (termasuk animasi scroll-dismiss) + kartu media miring +1.2deg di kanan. adegan scrolling media sosial, rentetan berita/notifikasi, atau urutan peringatan darurat. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-feed.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-feed.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#07</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-feed</code>
+          </div>
+          <h3>Split-Screen Social Feed / Alert Log</h3>
+          <p class="desc">Layout cermin: tumpukan kartu feed medsos atau log darurat di kiri (termasuk animasi scroll-dismiss) + kartu media miring +1.2deg di kanan.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Adegan scrolling media sosial, rentetan berita/notifikasi, atau urutan peringatan darurat.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-feed&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split-Screen Social Feed / Alert Log&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-feed.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-comparison split comparison (vs / before-after) dua panel berseberangan dengan garis pembatas animasi dan badge vs di tengah untuk membandingkan dua skenario. dilema dua pilihan, perbandingan sebelum vs sesudah, atau dua skenario hitungan berbeda. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-comparison.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-comparison.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#08</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-comparison</code>
+          </div>
+          <h3>Split Comparison (VS / Before-After)</h3>
+          <p class="desc">Dua panel berseberangan dengan garis pembatas animasi dan badge VS di tengah untuk membandingkan dua skenario.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Dilema dua pilihan, perbandingan sebelum vs sesudah, atau dua skenario hitungan berbeda.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-comparison&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split Comparison (VS / Before-After)&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-comparison.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="editorial" data-search="newspaper-highlight newspaper article highlight (vox style) kliping artikel koran miring dengan animasi stabilo marker kuning menyapu kalimat kunci secara dramatis. menyorot kutipan berita penting, pasal hukum, laporan riset, atau fakta sejarah. editorial">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/editorial/newspaper-highlight.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/editorial/newspaper-highlight.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#09</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Editorial, Broadcast &amp; Chronology</span>
+            <code class="preset-id">newspaper-highlight</code>
+          </div>
+          <h3>Newspaper Article Highlight (Vox Style)</h3>
+          <p class="desc">Kliping artikel koran miring dengan animasi stabilo marker kuning menyapu kalimat kunci secara dramatis.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menyorot kutipan berita penting, pasal hukum, laporan riset, atau fakta sejarah.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;newspaper-highlight&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Newspaper Article Highlight (Vox Style)&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/editorial/newspaper-highlight.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="editorial" data-search="corner-glass-checklist corner glass checklist (full-bleed) kartu frosted-glass ramping berstrip aksen vertikal di pojok atas di atas ilustrasi 100% penuh, mendukung centang hijau, coret merah strikethrough, dan langkah 1-2-3 sinkron whisper. daftar belanja, langkah taktis, atau poin pembatalan/syarat tanpa menutup ilustrasi utama. editorial">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/editorial/corner-glass-checklist.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/editorial/corner-glass-checklist.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#10</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Editorial, Broadcast &amp; Chronology</span>
+            <code class="preset-id">corner-glass-checklist</code>
+          </div>
+          <h3>Corner Glass Checklist (Full-Bleed)</h3>
+          <p class="desc">Kartu frosted-glass ramping berstrip aksen vertikal di pojok atas di atas ilustrasi 100% penuh, mendukung centang hijau, coret merah strikethrough, dan langkah 1-2-3 sinkron Whisper.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Daftar belanja, langkah taktis, atau poin pembatalan/syarat tanpa menutup ilustrasi utama.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;corner-glass-checklist&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Corner Glass Checklist (Full-Bleed)&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/editorial/corner-glass-checklist.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="editorial" data-search="timeline-tracker timeline chronology tracker bar kronologi horizontal menyala dengan node aktif melompat mulus dan kartu status di setiap babak. ringkasan perjalanan waktu (hari 0 → hari 10, bulan 1 → 12, atau sejarah lintas tahun). editorial">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/editorial/timeline-tracker.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/editorial/timeline-tracker.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#11</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Editorial, Broadcast &amp; Chronology</span>
+            <code class="preset-id">timeline-tracker</code>
+          </div>
+          <h3>Timeline Chronology Tracker</h3>
+          <p class="desc">Bar kronologi horizontal menyala dengan node aktif melompat mulus dan kartu status di setiap babak.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Ringkasan perjalanan waktu (Hari 0 → Hari 10, Bulan 1 → 12, atau sejarah lintas tahun).</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;timeline-tracker&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Timeline Chronology Tracker&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/editorial/timeline-tracker.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="editorial" data-search="breaking-news-chyron emergency broadcast / breaking news chyron siaran berita/radio darurat dengan badge live berkedip, equalizer waveform audio aktif, headline utama, dan running ticker bawah. siaran radio darurat, pengumuman resmi otoritas energi/bmkg, atau laporan krisis nasional. editorial">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/editorial/breaking-news-chyron.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/editorial/breaking-news-chyron.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#12</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Editorial, Broadcast &amp; Chronology</span>
+            <code class="preset-id">breaking-news-chyron</code>
+          </div>
+          <h3>Emergency Broadcast / Breaking News Chyron</h3>
+          <p class="desc">Siaran berita/radio darurat dengan badge LIVE berkedip, equalizer waveform audio aktif, headline utama, dan running ticker bawah.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Siaran radio darurat, pengumuman resmi otoritas energi/BMKG, atau laporan krisis nasional.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;breaking-news-chyron&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Emergency Broadcast / Breaking News Chyron&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/editorial/breaking-news-chyron.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="big-stat-counter big stat counter &amp; bar angka raksasa tabular-nums menghitung naik/turun secara halus dilengkapi progress bar menyusut/meningkat. penurunan stok sumber daya, lonjakan suhu/harga, persentase krisis, atau statistik utama. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/big-stat-counter.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/big-stat-counter.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#13</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">big-stat-counter</code>
+          </div>
+          <h3>Big Stat Counter &amp; Bar</h3>
+          <p class="desc">Angka raksasa tabular-nums menghitung naik/turun secara halus dilengkapi progress bar menyusut/meningkat.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Penurunan stok sumber daya, lonjakan suhu/harga, persentase krisis, atau statistik utama.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;big-stat-counter&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Big Stat Counter &amp; Bar&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/big-stat-counter.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="split-metric-bars split metric comparison bars perbandingan 2–4 batang proporsional dengan label nilai di atas panggung adaptif styleprofile (editorial-clean / fullbleed-scrim / tilted-storycard) + sinkron whisper. membandingkan efisiensi, kapasitas, durasi, atau kontras dua opsi tanpa menutupi ilustrasi adegan. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/split-metric-bars.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/split-metric-bars.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#14</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">split-metric-bars</code>
+          </div>
+          <h3>Split Metric Comparison Bars</h3>
+          <p class="desc">Perbandingan 2–4 batang proporsional dengan label nilai di atas panggung adaptif styleProfile (editorial-clean / fullbleed-scrim / tilted-storycard) + sinkron Whisper.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Membandingkan efisiensi, kapasitas, durasi, atau kontras dua opsi tanpa menutupi ilustrasi adegan.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-metric-bars&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split Metric Comparison Bars&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/split-metric-bars.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="price-surge-card price / metric surge multiplier card kartu perbandingan angka sebelum vs sesudah (rp6.000 → rp25.000) dengan panah menyala, badge persentase lonjakan (+316%), dan grafik tren naik tajam. lonjakan harga bahan pokok/air galon saat krisis, inflasi mendadak, atau perubahan suhu ekstrem. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/price-surge-card.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/price-surge-card.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#15</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">price-surge-card</code>
+          </div>
+          <h3>Price / Metric Surge Multiplier Card</h3>
+          <p class="desc">Kartu perbandingan angka sebelum vs sesudah (Rp6.000 → Rp25.000) dengan panah menyala, badge persentase lonjakan (+316%), dan grafik tren naik tajam.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Lonjakan harga bahan pokok/air galon saat krisis, inflasi mendadak, atau perubahan suhu ekstrem.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;price-surge-card&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Price / Metric Surge Multiplier Card&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/price-surge-card.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="survival-hud-bars multi-resource survival hud bars panel status bertahan hidup menampilkan 4 meteran sumber daya (air, baterai, tunai, pangan) yang menyusut/berubah serentak dengan indikator warna kritis. rekap kondisi stok pertengahan cerita (hari ke-3 / hari ke-10) agar penonton langsung paham tingkat krisis. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/survival-hud-bars.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/survival-hud-bars.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#16</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">survival-hud-bars</code>
+          </div>
+          <h3>Multi-Resource Survival HUD Bars</h3>
+          <p class="desc">Panel status bertahan hidup menampilkan 4 meteran sumber daya (Air, Baterai, Tunai, Pangan) yang menyusut/berubah serentak dengan indikator warna kritis.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Rekap kondisi stok pertengahan cerita (Hari Ke-3 / Hari Ke-10) agar penonton langsung paham tingkat krisis.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;survival-hud-bars&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Multi-Resource Survival HUD Bars&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/survival-hud-bars.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="map-callout" data-search="callout-spotlight callout spotlight &amp; svg arrow vignette spotlight + radar ring berdenyut + garis panah svg (evolvepath) menunjuk objek spesifik pada adegan. menjelaskan detail objek penting di layar (pintu sekat, ventilasi, alat, atau titik rawan). map-callout">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/map-callout/callout-spotlight.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/map-callout/callout-spotlight.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#17</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Maps, Routes &amp; Object Callouts</span>
+            <code class="preset-id">callout-spotlight</code>
+          </div>
+          <h3>Callout Spotlight &amp; SVG Arrow</h3>
+          <p class="desc">Vignette spotlight + radar ring berdenyut + garis panah SVG (evolvePath) menunjuk objek spesifik pada adegan.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menjelaskan detail objek penting di layar (pintu sekat, ventilasi, alat, atau titik rawan).</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;callout-spotlight&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Callout Spotlight &amp; SVG Arrow&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/map-callout/callout-spotlight.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="map-callout" data-search="map-pin-flyover vector map pin &amp; route flyover peta blueprint gelap dengan pulsing radar pin asal &amp; tujuan serta kurva jalur menggambar otomatis via evolvepath. menunjukkan jarak geografis, rute perjalanan, sebaran abu/cuaca, atau pergerakan antar kota/negara. map-callout">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/map-callout/map-pin-flyover.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/map-callout/map-pin-flyover.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#18</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Maps, Routes &amp; Object Callouts</span>
+            <code class="preset-id">map-pin-flyover</code>
+          </div>
+          <h3>Vector Map Pin &amp; Route Flyover</h3>
+          <p class="desc">Peta blueprint gelap dengan pulsing radar pin asal &amp; tujuan serta kurva jalur menggambar otomatis via evolvePath.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menunjukkan jarak geografis, rute perjalanan, sebaran abu/cuaca, atau pergerakan antar kota/negara.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;map-pin-flyover&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Vector Map Pin &amp; Route Flyover&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/map-callout/map-pin-flyover.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="clock-time" data-search="clock-flip-card split-flap 3d flip clock kartu angka mekanis 3d ala papan jadwal stasiun/bandara klasik yang melipat dengan fisika spring saat berganti jam/hari. pergantian hari/jam dramatis (23:59 → 00:00), dokumenter sejarah, dan nuansa stasiun. clock-time">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/clock-time/clock-flip-card.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/clock-time/clock-flip-card.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#19</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Clocks, Timers &amp; Time-Lapse</span>
+            <code class="preset-id">clock-flip-card</code>
+          </div>
+          <h3>Split-Flap 3D Flip Clock</h3>
+          <p class="desc">Kartu angka mekanis 3D ala papan jadwal stasiun/bandara klasik yang melipat dengan fisika spring saat berganti jam/hari.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Pergantian hari/jam dramatis (23:59 → 00:00), dokumenter sejarah, dan nuansa stasiun.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;clock-flip-card&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split-Flap 3D Flip Clock&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/clock-time/clock-flip-card.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="clock-time" data-search="clock-analog-sweep minimalist swiss analog sweep dial jam analog minimalis 60 tick marks dengan jarum jam/menit berputar time-lapse mulus dan jarum detik aksen emas. time-lapse malam ke pagi, video esai investigatif, atau passage-of-time sinematik. clock-time">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/clock-time/clock-analog-sweep.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/clock-time/clock-analog-sweep.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#20</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Clocks, Timers &amp; Time-Lapse</span>
+            <code class="preset-id">clock-analog-sweep</code>
+          </div>
+          <h3>Minimalist Swiss Analog Sweep</h3>
+          <p class="desc">Dial jam analog minimalis 60 tick marks dengan jarum jam/menit berputar time-lapse mulus dan jarum detik aksen emas.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Time-lapse malam ke pagi, video esai investigatif, atau passage-of-time sinematik.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;clock-analog-sweep&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Minimalist Swiss Analog Sweep&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/clock-time/clock-analog-sweep.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="clock-time" data-search="clock-radial-arc documentary radial svg timer lingkaran progres svg menyala dengan pembacaan monospaced tabular-nums di tengah dan metadata arsip dokumenter. hitung mundur baterai lampu darurat, batas waktu survival, atau dokumenter sains/teknologi. clock-time">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/clock-time/clock-radial-arc.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/clock-time/clock-radial-arc.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#21</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Clocks, Timers &amp; Time-Lapse</span>
+            <code class="preset-id">clock-radial-arc</code>
+          </div>
+          <h3>Documentary Radial SVG Timer</h3>
+          <p class="desc">Lingkaran progres SVG menyala dengan pembacaan monospaced tabular-nums di tengah dan metadata arsip dokumenter.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Hitung mundur baterai lampu darurat, batas waktu survival, atau dokumenter sains/teknologi.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;clock-radial-arc&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Documentary Radial SVG Timer&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/clock-time/clock-radial-arc.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="clock-time" data-search="clock-subway-led subway vfd / led digital board papan jadwal digital stasiun berpendar amber/merah dengan scanline halus, titik dua berkedip, dan badge status. adegan stasiun bawah tanah (23:40 / 00:00), thriller survival, atau nuansa retro-tech. clock-time">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/clock-time/clock-subway-led.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/clock-time/clock-subway-led.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#22</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Clocks, Timers &amp; Time-Lapse</span>
+            <code class="preset-id">clock-subway-led</code>
+          </div>
+          <h3>Subway VFD / LED Digital Board</h3>
+          <p class="desc">Papan jadwal digital stasiun berpendar amber/merah dengan scanline halus, titik dua berkedip, dan badge status.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Adegan stasiun bawah tanah (23:40 / 00:00), thriller survival, atau nuansa retro-tech.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;clock-subway-led&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Subway VFD / LED Digital Board&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/clock-time/clock-subway-led.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="clock-time" data-search="clock-rolling-digits modern rolling odometer clock kapsul frosted glass modern dengan digit angka bergulir vertikal mulus (odometer scroll) tanpa bingkai berat. explainer modern ala apple/johnny harris, lonjakan jam cepat, atau transisi tahun. clock-time">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/clock-time/clock-rolling-digits.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/clock-time/clock-rolling-digits.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#23</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Clocks, Timers &amp; Time-Lapse</span>
+            <code class="preset-id">clock-rolling-digits</code>
+          </div>
+          <h3>Modern Rolling Odometer Clock</h3>
+          <p class="desc">Kapsul frosted glass modern dengan digit angka bergulir vertikal mulus (odometer scroll) tanpa bingkai berat.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Explainer modern ala Apple/Johnny Harris, lonjakan jam cepat, atau transisi tahun.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;clock-rolling-digits&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Modern Rolling Odometer Clock&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/clock-time/clock-rolling-digits.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="clock-time" data-search="clock-cctv-rec archival cctv / viewfinder rec overlay viewfinder sudut kamera + indikator rec berkedip merah + timestamp berjalan live dan kode lokasi kamera. adegan pov imersif, found footage, rekaman pengawas stasiun, atau ketegangan survival. clock-time">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/clock-time/clock-cctv-rec.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/clock-time/clock-cctv-rec.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#24</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Clocks, Timers &amp; Time-Lapse</span>
+            <code class="preset-id">clock-cctv-rec</code>
+          </div>
+          <h3>Archival CCTV / Viewfinder REC</h3>
+          <p class="desc">Overlay viewfinder sudut kamera + indikator REC berkedip merah + timestamp berjalan live dan kode lokasi kamera.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Adegan POV imersif, found footage, rekaman pengawas stasiun, atau ketegangan survival.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;clock-cctv-rec&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Archival CCTV / Viewfinder REC&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/clock-time/clock-cctv-rec.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="hook" data-search="kinetic-center-title kinetic center editorial title judul tengah sinematik bebas kotak kaku dengan radial scrim, garis aksen tumbuh, watermark waktu, atau split kinetik. penanda fase penting, lompatan waktu (hari gajian #1, bulan ke-3), atau judul fokus di tengah layar. hook">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/hook/kinetic-center-title.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/hook/kinetic-center-title.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#25</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Hooks &amp; Chapter Breakers</span>
+            <code class="preset-id">kinetic-center-title</code>
+          </div>
+          <h3>Kinetic Center Editorial Title</h3>
+          <p class="desc">Judul tengah sinematik bebas kotak kaku dengan radial scrim, garis aksen tumbuh, watermark waktu, atau split kinetik.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Penanda fase penting, lompatan waktu (HARI GAJIAN #1, BULAN KE-3), atau judul fokus di tengah layar.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;kinetic-center-title&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Kinetic Center Editorial Title&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/hook/kinetic-center-title.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="domino-cascade domino chain cascade deretan kartu keputusan miring berantai yang jatuh bergiliran dan memicu akumulasi dampak finansial atau krisis. menunjukkan efek domino keputusan kecil, rantai sebab-akibat, atau eskalasi pengeluaran beruntun. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/domino-cascade.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/domino-cascade.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#26</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">domino-cascade</code>
+          </div>
+          <h3>Domino Chain Cascade</h3>
+          <p class="desc">Deretan kartu keputusan miring berantai yang jatuh bergiliran dan memicu akumulasi dampak finansial atau krisis.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menunjukkan efek domino keputusan kecil, rantai sebab-akibat, atau eskalasi pengeluaran beruntun.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;domino-cascade&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Domino Chain Cascade&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/domino-cascade.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="chat-message-thread chat message thread (split-screen) simulasi ui percakapan grup/dm bertahap dengan gelembung kiri/kanan berstempel waktu di sisi kiri dan kartu visual berbingkai di kanan. adegan obrolan grup alumni, chat orang dalam, pesan penolakan hrd, atau notifikasi ponsel penting. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/chat-message-thread.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/chat-message-thread.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#27</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">chat-message-thread</code>
+          </div>
+          <h3>Chat Message Thread (Split-Screen)</h3>
+          <p class="desc">Simulasi UI percakapan grup/DM bertahap dengan gelembung kiri/kanan berstempel waktu di sisi kiri dan kartu visual berbingkai di kanan.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Adegan obrolan grup alumni, chat orang dalam, pesan penolakan HRD, atau notifikasi ponsel penting.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;chat-message-thread&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Chat Message Thread (Split-Screen)&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/chat-message-thread.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-checklist split checklist &amp; verdict stamp kartu media berbingkai miring di kiri dipadukan daftar verifikasi syarat centang/silang beranimasi dan stempel keputusan akhir di kanan. verifikasi syarat berkas/kualifikasi kerja, aturan kontrak, atau audit kelayakan bertahap. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-checklist.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-checklist.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#28</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-checklist</code>
+          </div>
+          <h3>Split Checklist &amp; Verdict Stamp</h3>
+          <p class="desc">Kartu media berbingkai miring di kiri dipadukan daftar verifikasi syarat centang/silang beranimasi dan stempel keputusan akhir di kanan.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Verifikasi syarat berkas/kualifikasi kerja, aturan kontrak, atau audit kelayakan bertahap.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-checklist&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split Checklist &amp; Verdict Stamp&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-checklist.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="funnel-drop-viz funnel selection drop viz visualisasi corong penyaringan bertingkat dengan lebar batang menyusut proporsional dan lencana rasio kelolosan otomatis. menunjukkan penyusutan peserta seleksi kerja (300 pelamar → 1 diterima) atau corong konversi bertahap. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/funnel-drop-viz.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/funnel-drop-viz.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#29</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">funnel-drop-viz</code>
+          </div>
+          <h3>Funnel Selection Drop Viz</h3>
+          <p class="desc">Visualisasi corong penyaringan bertingkat dengan lebar batang menyusut proporsional dan lencana rasio kelolosan otomatis.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menunjukkan penyusutan peserta seleksi kerja (300 pelamar → 1 diterima) atau corong konversi bertahap.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;funnel-drop-viz&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Funnel Selection Drop Viz&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/funnel-drop-viz.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="payslip-deduction-card payslip / receipt deduction card kartu rincian slip gaji atau tagihan dari nominal kotor, daftar potongan berurutan berwarna merah, hingga sisa bersih akhir yang dihitung live. membedah potongan gaji kontrak (seragam, iuran, denda) atau rincian penyusutan arus kas. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/payslip-deduction-card.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/payslip-deduction-card.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#30</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">payslip-deduction-card</code>
+          </div>
+          <h3>Payslip / Receipt Deduction Card</h3>
+          <p class="desc">Kartu rincian slip gaji atau tagihan dari nominal kotor, daftar potongan berurutan berwarna merah, hingga sisa bersih akhir yang dihitung live.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Membedah potongan gaji kontrak (seragam, iuran, denda) atau rincian penyusutan arus kas.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;payslip-deduction-card&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Payslip / Receipt Deduction Card&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/payslip-deduction-card.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="editorial" data-search="evidence-board-strings evidence board &amp; red strings papan investigasi gelap dengan kartu bukti jatuh memantul, terhubung benang merah kurva bezier berurutan, dan stempel kesimpulan dramatis. menghubungkan 2–4 kejadian kecil atau kronologi bukti yang saling berkaitan menuju satu pola kesimpulan. editorial">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/editorial/evidence-board-strings.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/editorial/evidence-board-strings.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#31</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Editorial, Broadcast &amp; Chronology</span>
+            <code class="preset-id">evidence-board-strings</code>
+          </div>
+          <h3>Evidence Board &amp; Red Strings</h3>
+          <p class="desc">Papan investigasi gelap dengan kartu bukti jatuh memantul, terhubung benang merah kurva bezier berurutan, dan stempel kesimpulan dramatis.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menghubungkan 2–4 kejadian kecil atau kronologi bukti yang saling berkaitan menuju satu pola kesimpulan.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;evidence-board-strings&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Evidence Board &amp; Red Strings&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/editorial/evidence-board-strings.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="milestone-ladder-climb milestone ladder climb tangga progres bertingkat dengan marker melompat parabolik, counter nilai naik-turun otomatis, dan ledakan konfeti di anak tangga puncak. memvisualisasikan 2–5 tahap pencapaian finansial, pelunasan utang, atau roadmap eskalasi bertahap. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/milestone-ladder-climb.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/milestone-ladder-climb.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#32</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">milestone-ladder-climb</code>
+          </div>
+          <h3>Milestone Ladder Climb</h3>
+          <p class="desc">Tangga progres bertingkat dengan marker melompat parabolik, counter nilai naik-turun otomatis, dan ledakan konfeti di anak tangga puncak.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Memvisualisasikan 2–5 tahap pencapaian finansial, pelunasan utang, atau roadmap eskalasi bertahap.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;milestone-ladder-climb&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Milestone Ladder Climb&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/milestone-ladder-climb.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="risk-gauge-needle risk gauge needle speedometer speedometer busur setengah lingkaran 3 zona (aman/waspada/bahaya) dengan jarum pegas underdamped, getaran zona bahaya, dan badge status. menunjukkan lonjakan rasio risiko, beban utang terhadap gaji, atau batas bahaya krisis dalam persen. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/risk-gauge-needle.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/risk-gauge-needle.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#33</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">risk-gauge-needle</code>
+          </div>
+          <h3>Risk Gauge Needle Speedometer</h3>
+          <p class="desc">Speedometer busur setengah lingkaran 3 zona (Aman/Waspada/Bahaya) dengan jarum pegas underdamped, getaran zona bahaya, dan badge status.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menunjukkan lonjakan rasio risiko, beban utang terhadap gaji, atau batas bahaya krisis dalam persen.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;risk-gauge-needle&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Risk Gauge Needle Speedometer&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/risk-gauge-needle.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="split-screen" data-search="split-before-after-wipe split before-after wipe transisi sapuan layar penuh dari kondisi before ke after dengan garis divider svg, angka metrik membesar otomatis, dan delta badge kontras. membandingkan dua era kontras secara dramatis (tahun 1 vs tahun 5, sebelum vs sesudah) dengan satu perubahan delta. split-screen">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/split-screen/split-before-after-wipe.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/split-screen/split-before-after-wipe.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#34</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Split-Screen Narrative Cards</span>
+            <code class="preset-id">split-before-after-wipe</code>
+          </div>
+          <h3>Split Before-After Wipe</h3>
+          <p class="desc">Transisi sapuan layar penuh dari kondisi Before ke After dengan garis divider SVG, angka metrik membesar otomatis, dan delta badge kontras.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Membandingkan dua era kontras secara dramatis (Tahun 1 vs Tahun 5, Sebelum vs Sesudah) dengan satu perubahan delta.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;split-before-after-wipe&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Split Before-After Wipe&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/split-screen/split-before-after-wipe.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="elevator-dispatch-router elevator dispatch queue router visualisasi dua poros lift vertikal antar-lantai dengan garis rute cyan yang menyatukan panggilan searah, status jemput per lantai, dan counter penurunan waktu tunggu gedung. menjelaskan algoritma penjadwalan lift, logika antrean bertingkat, atau optimasi rute sistem layanan. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/elevator-dispatch-router.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/elevator-dispatch-router.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#35</span>
+          <span class="badge-dur">5.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">elevator-dispatch-router</code>
+          </div>
+          <h3>Elevator Dispatch Queue Router</h3>
+          <p class="desc">Visualisasi dua poros lift vertikal antar-lantai dengan garis rute cyan yang menyatukan panggilan searah, status jemput per lantai, dan counter penurunan waktu tunggu gedung.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Menjelaskan algoritma penjadwalan lift, logika antrean bertingkat, atau optimasi rute sistem layanan.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;elevator-dispatch-router&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Elevator Dispatch Queue Router&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/elevator-dispatch-router.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="atmospheric-curtain-opacity atmospheric curtain opacity visualisasi lapisan tirai atmosfer gelap dengan kurva opasitas dan pembacaan spektrum cahaya yang masih menembus ke permukaan. fenomena atmosfer, pengaburan cahaya matahari, perubahan lingkungan tersembunyi. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/atmospheric-curtain-opacity.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/atmospheric-curtain-opacity.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#36</span>
+          <span class="badge-dur">6.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">atmospheric-curtain-opacity</code>
+          </div>
+          <h3>Atmospheric Curtain Opacity</h3>
+          <p class="desc">Visualisasi lapisan tirai atmosfer gelap dengan kurva opasitas dan pembacaan spektrum cahaya yang masih menembus ke permukaan.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Fenomena atmosfer, pengaburan cahaya matahari, perubahan lingkungan tersembunyi.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;atmospheric-curtain-opacity&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Atmospheric Curtain Opacity&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/atmospheric-curtain-opacity.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="data-viz" data-search="dual-sensor-attenuation dual sensor attenuation perbandingan dua meteran sensor radiasi (luar atmosfer vs permukaan bumi) dengan animasi penurunan intensitas cahaya ekstrem. perbandingan data satelit dan permukaan, anomali radiasi, kesenjangan instrumen. data-viz">
+        <div class="media-wrap">
+          <video class="preview-video" poster="../../presets-gallery/data-viz/dual-sensor-attenuation.png" preload="none" muted loop playsinline>
+            <source src="../../presets-gallery/data-viz/dual-sensor-attenuation.mp4" type="video/mp4" />
+          </video>
+          <span class="badge-num">#37</span>
+          <span class="badge-dur">6.0s</span>
+          <span class="play-hint">Hover / Klik untuk Putar</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="cat-tag">Data Visualization &amp; Survival HUD</span>
+            <code class="preset-id">dual-sensor-attenuation</code>
+          </div>
+          <h3>Dual Sensor Attenuation</h3>
+          <p class="desc">Perbandingan dua meteran sensor radiasi (luar atmosfer vs permukaan bumi) dengan animasi penurunan intensitas cahaya ekstrem.</p>
+          <p class="best-for"><strong>Cocok untuk:</strong> Perbandingan data satelit dan permukaan, anomali radiasi, kesenjangan instrumen.</p>
+          <div class="actions">
+            <button class="btn-copy" data-json="{
+  &quot;sceneId&quot;: &quot;ADEGAN_01&quot;,
+  &quot;presetId&quot;: &quot;dual-sensor-attenuation&quot;,
+  &quot;displayMode&quot;: &quot;fullscreen&quot;,
+  &quot;props&quot;: {
+    &quot;title&quot;: &quot;Dual Sensor Attenuation&quot;,
+    &quot;accentColor&quot;: &quot;#38bdf8&quot;
+  }
+}">Salin JSON</button>
+            <a class="btn-mp4" href="../../presets-gallery/data-viz/dual-sensor-attenuation.mp4" target="_blank" rel="noopener">Buka MP4</a>
+          </div>
+        </div>
+      </article>
+  </main>
+
+  <div id="toast">Snippet JSON disalin ke clipboard!</div>
+
+  <footer>
+    Dibuat secara deterministik dari <code>PRESET_REGISTRY</code> · <a href="https://github.com/intisariapps-com/intisari-remotion-studio">intisariapps-com/intisari-remotion-studio</a>
+  </footer>
+
+  <script>
+    (function () {
+      var activeCategory = 'all';
+      var searchInput = document.getElementById('searchInput');
+      var pills = document.querySelectorAll('.pill');
+      var cards = document.querySelectorAll('.card');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function applyFilters() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          var matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+          var matchSearch = !q || (card.dataset.search || '').indexOf(q) !== -1;
+          card.classList.toggle('hidden', !(matchCat && matchSearch));
+        });
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          activeCategory = pill.dataset.category || 'all';
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      document.querySelectorAll('.media-wrap').forEach(function (wrap) {
+        var vid = wrap.querySelector('video');
+        if (!vid) return;
+        wrap.addEventListener('mouseenter', function () {
+          wrap.classList.add('playing');
+          vid.play().catch(function () {});
+        });
+        wrap.addEventListener('mouseleave', function () {
+          vid.pause();
+          wrap.classList.remove('playing');
+        });
+        wrap.addEventListener('click', function () {
+          if (vid.paused) {
+            wrap.classList.add('playing');
+            vid.play().catch(function () {});
+          } else {
+            vid.pause();
+            wrap.classList.remove('playing');
+          }
+        });
+      });
+
+      document.querySelectorAll('.btn-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var json = btn.dataset.json || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(json).catch(function () {});
+          }
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

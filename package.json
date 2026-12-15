@@ -1,6 +1,6 @@
 {
   "name": "intisari-remotion-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Studio produksi video dokumenter & short 9:16 deterministik berbasis React + Remotion dengan 37 preset sinematik, Preset SDK + ZIP Auto-Installer, dan dukungan Modal Cloud Render.",
   "license": "MIT",
   "author": "intisariapps-com",
@@ -43,6 +43,9 @@
     "render:modal:single": "npm test && node --experimental-strip-types scripts/render_modal_cli.mjs --mode single",
     "render:modal:smoke": "npm test && node --experimental-strip-types scripts/render_modal_cli.mjs --smoke",
     "render:presets-gallery": "npm test && node --experimental-strip-types scripts/render_presets_gallery.mjs",
+    "generate:sfx": "python scripts/generate_procedural_sfx.py",
+    "build:gallery": "node --experimental-strip-types scripts/build_web_gallery.mjs",
+    "new:story-v2": "node --experimental-strip-types scripts/create_zero_asset_story.mjs",
     "install:preset": "node --experimental-strip-types scripts/install_preset_bundle.mjs"
   },
   "dependencies": {

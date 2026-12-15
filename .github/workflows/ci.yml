@@ -38,11 +38,14 @@ jobs:
       - name: Run Node TDD unit tests
         run: npm test
 
-      - name: Run Python Studio Launcher unit tests
-        run: python -m unittest tests/test_studio_launcher.py
+      - name: Run Python Studio Launcher & Audio QC unit tests
+        run: python -m unittest discover -s tests -p "test_*.py"
 
       - name: Run Plugin Remotion Effects Director tests
         run: python -m unittest discover -s plugin/remotion-effects-director/tools -p "test_*.py"
+
+      - name: Verify Interactive Web Gallery build
+        run: npm run build:gallery
 
       - name: Verify 60-second demo episode manifest build
         run: npm run demo -- --prepare-only

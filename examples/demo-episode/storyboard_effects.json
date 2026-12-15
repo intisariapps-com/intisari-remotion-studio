@@ -3,6 +3,10 @@
     "visualSignature": "editorial-clean",
     "pacingProfile": "balanced-explainer"
   },
+  "audioDesign": {
+    "presetAutoSfx": true,
+    "sfxGain": 1.0
+  },
   "heroHook": {
     "style": "cinematic-3tier",
     "eyebrow": "OPEN-SOURCE VIDEO PIPELINE",
@@ -14,26 +18,25 @@
     "durationInFrames": 84
   },
   "cornerHud": {
+    "enabled": true,
     "style": "day-progress",
-    "position": "top-right",
     "accentColor": "#38bdf8",
     "hideOnCover": true,
-    "hideOnPresetScenes": false,
-    "items": [
-      { "startSceneId": "ADEGAN_01", "label": "BAGIAN 01", "rightLabel": "PIPELINE", "progress": 0.35 },
-      { "startSceneId": "ADEGAN_02", "label": "BAGIAN 02", "rightLabel": "WHISPER SYNC", "progress": 0.7 },
-      { "startSceneId": "ADEGAN_03", "label": "BAGIAN 03", "rightLabel": "CLOUD & LOKAL", "progress": 1.0 }
+    "milestones": [
+      { "fromSceneId": "ADEGAN_01", "label": "BAGIAN 01", "rightLabel": "PIPELINE", "progress": 0.35 },
+      { "fromSceneId": "ADEGAN_02", "label": "BAGIAN 02", "rightLabel": "WHISPER SYNC", "progress": 0.7 },
+      { "fromSceneId": "ADEGAN_03", "label": "BAGIAN 03", "rightLabel": "CLOUD & LOKAL", "progress": 1.0 }
     ]
   },
   "subtitlePolicy": {
     "mode": "emphasis-only",
     "layout": "lower-left-pill",
-    "emphasisScenes": [
+    "accentColor": "#22c55e",
+    "emphasisCallouts": [
       {
         "sceneId": "ADEGAN_03",
         "text": "Hemat RAM Lokal • Paralel di Modal Cloud",
-        "icon": "rocket",
-        "accentColor": "#22c55e"
+        "icon": "rocket"
       }
     ]
   },

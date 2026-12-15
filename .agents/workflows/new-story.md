@@ -1,8 +1,12 @@
 ---
-description: Membuat episode cerita video vertikal 9:16 baru dari naskah mentah (sintesis TTS edge-tts, manifest JSON, sinkronisasi BGM, dan validasi unit test).
+description: Membuat episode cerita video baru dari naskah mentah — mendukung Mode Zero-Asset 37-Preset (9:16 atau 16:9 via new:story-v2) maupun Mode Kilat 9:16 TTS (StoryVideo).
 ---
 
 Saat dipanggil, lakukan langkah-langkah berikut secara berurutan:
+
+0. **Pilih Mode Pembuatan Cerita (Jika Belum Disebutkan)**:
+   - **Mode A (Direkomendasikan — Zero-Asset 37-Preset `StoryboardMovie`, 9:16 atau 16:9)**: jalankan `npm run new:story-v2 -- --title "<Judul>" --script "<path_naskah.txt>" --ratio 9:16` (otomatis membangkitkan latar PNG gradien/grid, transkrip kata, `storyboard_effects.json` ber-37 preset dengan `0 fallback` Cue Sync + Built-in SFX, lalu memanggil `prepare:storyboard` siap review di `npm run start`).
+   - **Mode B (Klasik 9:16 `StoryVideo` + `edge-tts`)**: lanjutkan langkah 1–6 di bawah ini.
 
 1. **Baca Standar Terkait**:
    - Baca `.agents/skills/remotion-audio-pipeline/SKILL.md`, `.agents/skills/remotion-story-scaffolder/SKILL.md`, dan `.agents/skills/remotion-visual-consistency/SKILL.md` untuk memastikan seluruh standar audio, struktur manifest, dan visual 9:16 dipatuhi.
