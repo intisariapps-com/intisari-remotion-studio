@@ -116,5 +116,5 @@ Ingin menyumbang preset animasi baru untuk komunitas? Lihat panduan lengkap di *
 ## 📄 Lisensi
 
 - **Kode `intisari-remotion-studio` & seluruh 37 preset**: berlisensi **[MIT License](LICENSE)** (`Copyright (c) 2026 intisariapps-com`).
-- **Dependensi `remotion` & `@remotion/*`**: tunduk pada **[Remotion License](https://www.remotion.dev/docs/license)** — **gratis ($0, termasuk komersial)** untuk individu, freelancer, non-profit, dan tim/perusahaan dengan total **≤ 3 orang**; perusahaan dengan **≥ 4 orang** wajib memiliki Company License resmi dari Remotion.
+- **Dependensi `remotion` & `@remotion/*`**: lihat **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** — tunduk pada **[Remotion License](https://www.remotion.dev/docs/license)** (**gratis ($0, termasuk komersial)** untuk individu, freelancer, non-profit, dan tim/perusahaan dengan total **≤ 3 orang**; perusahaan dengan **≥ 4 orang** wajib memiliki Company License resmi dari Remotion).
 - **Output video `.mp4`** yang Anda render dari aset Anda sendiri 100% menjadi hak milik Anda.

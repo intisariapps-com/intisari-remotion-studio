@@ -19,22 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-===============================================================================
-THIRD-PARTY LICENSE NOTICE — REMOTION
-===============================================================================
-
-Kode sumber repositori `intisari-remotion-studio` (termasuk seluruh 37 preset
-animasi, Preset SDK, skrip pipeline, launcher, dan plugin pendamping) dirilis
-di bawah lisensi MIT di atas.
-
-Namun, proyek ini bergantung pada paket pihak ketiga `remotion` dan `@remotion/*`
-(terinstal secara terpisah melalui `npm install`) yang tunduk pada **Remotion
-License** (bukan MIT):
-- GRATIS (termasuk penggunaan komersial) untuk individu, freelancer, organisasi
-  non-profit, serta perusahaan/tim dengan total maksimal 3 orang.
-- Perusahaan/organisasi komersial dengan total 4 orang atau lebih wajib memiliki
-  Company License resmi dari Remotion: https://www.remotion.dev/docs/license
-
-Seluruh output video (`.mp4`) yang Anda hasilkan dari aset, naskah, dan audio
-Anda sendiri sepenuhnya menjadi hak milik Anda.
